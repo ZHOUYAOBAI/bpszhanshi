@@ -108,6 +108,39 @@ main{position:relative;z-index:1}
 .tcard-tag{font-size:14px;color:var(--muted);line-height:1.8;flex:1}
 .tcard-quote{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--serif);font-size:14px;letter-spacing:.02em;color:var(--ink);font-style:normal;line-height:1.85}
 
+/* ── 开放剧目 ───────────────────────── */
+.open-lead{margin-top:26px;max-width:74ch;font-size:17px;line-height:2.02;color:var(--ink)}
+.open-lead+.open-lead{margin-top:16px}
+.vs{display:grid;grid-template-columns:1fr 1fr;margin-top:54px;border:1px solid var(--line);background:var(--surface)}
+.vs-col{padding:32px 32px 30px}
+.vs-col+.vs-col{border-left:1px solid var(--line);background:rgba(168,30,34,.05)}
+.vs-tag{font-family:var(--sans);font-size:10.5px;letter-spacing:.26em;color:var(--faint);margin-bottom:8px}
+.vs-col.now .vs-tag{color:var(--velvet)}
+.vs-h{font-size:20px;font-weight:700;letter-spacing:.03em;margin-bottom:20px;line-height:1.4}
+.vs-list{list-style:none;margin:0;padding:0}
+.vs-list li{position:relative;padding-left:17px;font-size:14.5px;line-height:1.95;color:var(--muted);margin-bottom:11px}
+.vs-list li:last-child{margin-bottom:0}
+.vs-list li:before{content:"";position:absolute;left:0;top:12px;width:7px;height:1px;background:var(--gold-dim)}
+.vs-col.now .vs-list li{color:var(--ink)}
+.vs-col.now .vs-list li:before{background:var(--velvet)}
+.who{display:grid;grid-template-columns:repeat(3,1fr);margin-top:66px;border-top:1px solid var(--line)}
+.who-item{padding:30px 30px 4px;border-right:1px solid var(--line)}
+.who-item:last-child{border-right:0;padding-right:0}
+.who-idx{font-family:var(--sans);font-size:10.5px;letter-spacing:.24em;color:var(--gold-dim)}
+.who-h{font-size:21px;font-weight:700;margin:12px 0 6px;letter-spacing:.03em}
+.who-sub{font-family:var(--sans);font-size:11.5px;letter-spacing:.08em;color:var(--faint);margin-bottom:16px;line-height:1.7}
+.who-p{font-size:14.5px;line-height:1.92;color:var(--muted)}
+.who-p b{color:var(--ink);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-top:2px solid var(--velvet)}
+.step{padding:24px 30px 0 0}
+.step+.step{padding-left:30px;border-left:1px solid var(--line)}
+.step-n{font-family:var(--sans);font-size:10.5px;letter-spacing:.26em;color:var(--velvet);margin-bottom:12px}
+.step-h{font-size:18px;font-weight:700;margin-bottom:9px}
+.step-p{font-size:14px;line-height:1.9;color:var(--muted)}
+.policy{margin-top:64px;padding:30px 34px;border-left:3px solid var(--velvet);background:rgba(168,30,34,.055)}
+.policy p{font-size:16.5px;line-height:2.02;color:var(--ink);max-width:82ch;margin:0}
+.open-foot{margin-top:24px;font-family:var(--sans);font-size:11.5px;letter-spacing:.03em;color:var(--faint);line-height:1.9;max-width:88ch}
+
 /* ── 对照表 ───────────────────────────── */
 .matrix-wrap{margin-top:56px;overflow-x:auto;border:1px solid var(--line)}
 .matrix{width:100%;border-collapse:collapse;min-width:760px;font-family:var(--sans);font-size:14px;letter-spacing:.015em}
@@ -230,6 +263,14 @@ main{position:relative;z-index:1}
   .trio{grid-template-columns:1fr}
   .nav{display:none}
   .concept{grid-template-columns:1fr}
+  .vs{grid-template-columns:1fr}
+  .vs-col+.vs-col{border-left:0;border-top:1px solid var(--line)}
+  .who{grid-template-columns:1fr}
+  .who-item{border-right:0;border-bottom:1px solid var(--line);padding:26px 0 22px}
+  .steps{grid-template-columns:1fr}
+  .step{padding:22px 0 0}
+  .step+.step{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .policy{padding:24px 22px}
   .team-grid{grid-template-columns:1fr 1fr}
   .hero-emblems{display:none}
   .show-photo{height:240px}
@@ -414,6 +455,7 @@ main{position:relative;z-index:1}
     <a href="#team">主创</a>
     <a href="#trio">三部曲</a>
     <a href="#nation">布局</a>
+    <a href="#open">开放</a>
     <a href="#matrix">对照</a>
     <a href="#apply">申报</a>
     <a href="#paths">路径</a>
@@ -566,6 +608,82 @@ main{position:relative;z-index:1}
       <p class="nation-foot">目标：以省域篇章累积成一套可复制、可巡演、可教学的全国红色剧种体系。</p>
     </div>
   </div>
+</section>
+
+<!-- 开放剧目 -->
+<section class="section open" id="open">
+  <div class="sec-kicker">OPEN REPERTOIRE · 剧本与音乐先做好</div>
+  <h2 class="sec-title">不等委约，<br>先把戏做出来</h2>
+  <hr class="sec-rule">
+  <p class="open-lead rv">过去的做法是等。地方有红色资源，院团有演员和舞台，高校有学生和课堂——但要排一部新创歌剧，得先有委约、有立项、有创作经费，然后编剧和作曲家才进场。<b>立项到首演，一两年算快的。</b>很多好题材就卡在这一步：不是没人想排，是没有能直接排的东西。</p>
+  <p class="open-lead rv">我们把这个顺序倒过来。剧本先写完，音乐先做成能听的 demo、能弹的谱子，做到可以直接进排练厅。谁有舞台、谁有学生、谁有本地的红色故事，谁就先拿去用。工作室不靠一部戏的委约活着，靠把剧目做成公共品——这是我们从“云南三部曲”往“全国篇章”走的唯一现实路径。</p>
+
+  <div class="vs rv">
+    <div class="vs-col">
+      <div class="vs-tag">TRADITIONAL</div>
+      <div class="vs-h">传统委约：一切从立项开始</div>
+      <ul class="vs-list">
+        <li>先立项、再创作，创作费和制作费捆在一起报预算</li>
+        <li>从立项到首演，通常一年半到三年</li>
+        <li>一剧一版，换一座城市往往要重写重排</li>
+        <li>等戏的这几年，学生毕业了，年轻演员转行了</li>
+      </ul>
+    </div>
+    <div class="vs-col now">
+      <div class="vs-tag">BPS OPEN</div>
+      <div class="vs-h">我们的做法：戏先做好，再找舞台</div>
+      <ul class="vs-list">
+        <li>剧本、唱词、钢琴伴奏、乐队分谱、demo 先在工作室完成</li>
+        <li>院团拿到就能进排练厅，排练周期自己定</li>
+        <li>一部戏出三种体量：全场版、选段版、音乐会版</li>
+        <li>按本地史实、方言与演员条件改编，工作室派人跟排</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="who rv">
+    <div class="who-item">
+      <div class="who-idx">01</div>
+      <div class="who-h">高校</div>
+      <div class="who-sub">音乐学院 · 戏剧影视 · 马克思主义学院</div>
+      <p class="who-p">思政课要案例，美育要作品，毕业大戏要拿得出手的剧目。学生排红色歌剧，最难的是没有合适的本子——<b>要么太大排不动，要么太概念唱不起来。</b>这里有三种体量可选：全场版做毕业大戏，选段版进思政课堂和艺术实践周，音乐会版适合声乐专业汇报。</p>
+    </div>
+    <div class="who-item">
+      <div class="who-idx">02</div>
+      <div class="who-h">院团</div>
+      <div class="who-sub">省市歌剧团 · 歌舞剧院 · 文旅演艺</div>
+      <p class="who-p">新创剧目立项难、周期长，是行业里的老问题。<b>现成的本子和分谱，能省掉最前面的两三年</b>，院团把力气放在导演、舞美和演员身上。也可以做成驻场版，配合本地纪念馆、党史馆的展陈长期演。</p>
+    </div>
+    <div class="who-item">
+      <div class="who-idx">03</div>
+      <div class="who-h">地方</div>
+      <div class="who-sub">纪念馆 · 党史部门 · 文旅单位</div>
+      <p class="who-p">每个县都有红色资源，但不是每个县都养得起一个创作团队。<b>史实由地方提供，戏由工作室提供</b>，两边合起来就是一台站得住的演出——纪念日、主题教育、红色旅游线路都用得上。</p>
+    </div>
+  </div>
+
+  <div class="steps rv">
+    <div class="step">
+      <div class="step-n">STEP 01</div>
+      <div class="step-h">选一部</div>
+      <p class="step-p">读剧本节选、听 demo，确定题材与体量：全场版、选段版，还是音乐会版。</p>
+    </div>
+    <div class="step">
+      <div class="step-n">STEP 02</div>
+      <div class="step-h">申请排练授权</div>
+      <p class="step-p">拿到剧本全文、唱词、钢琴伴奏与乐队分谱、demo 音频，签排练授权，学生和院团都能排。</p>
+    </div>
+    <div class="step">
+      <div class="step-n">STEP 03</div>
+      <div class="step-h">本地化与联合制作</div>
+      <p class="step-p">按本地史实、方言、民族音乐和演员条件调整唱段，工作室派人跟排，联合署名、联合制作。</p>
+    </div>
+  </div>
+
+  <div class="policy rv">
+    <p>这些戏写的是党的历史，唱的是那些人在关键时刻怎么选。把红色资源用好、把红色故事讲活，本来就是文艺工作者和高校的分内事——“用好红色资源，赓续红色血脉”是这些年从上到下都在讲的事；高校在推“大思政课”与美育，院团在找立得住的新创剧目，地方在找能长期演下去的红色作品。我们能做的那一段很具体：<b>把剧本和音乐先做出来，让有舞台的人少走几年弯路。</b></p>
+  </div>
+  <p class="open-foot">本站所展示的剧本、唱词与 demo 音频，版权归 BPS 剧目工作室及作者所有。排练、改编、演出授权另行签署，教学与非商业排练可协商。</p>
 </section>
 
 <section class="section theme-stage" id="matrix">
