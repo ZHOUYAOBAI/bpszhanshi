@@ -41,19 +41,20 @@ main{position:relative;z-index:1}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;-webkit-font-smoothing:subpixel-antialiased;padding:16px max(5vw,calc((100vw - 1180px)/2));
   background:linear-gradient(180deg,rgba(90,24,23,.88),rgba(90,24,23,.35) 80%,transparent);backdrop-filter:blur(8px);transition:background .4s ease}
 .topbar.solid{background:rgba(247,243,237,.92);border-bottom:1px solid var(--line)}
-.brand{font-family:var(--sans);display:flex;align-items:baseline;gap:13px;color:var(--paper)}
-.brand .lat{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.1em;line-height:1}
-.brand .cn{font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:.16em;opacity:1;line-height:1}
+.brand{display:flex;align-items:center;gap:12px;color:var(--paper)}
+.brand .lat{font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:.045em;line-height:1;transform:translateY(-1px)}
+.brand .cn{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.26em;line-height:1;opacity:.93;transform:translateY(.5px)}
 .topbar.solid .brand{color:var(--ink)}
 .topbar.solid .brand em{color:var(--velvet);opacity:.9}
-.brand img{width:24px;height:24px;opacity:.9}
-.brand em{font-style:normal;color:var(--gold-lit);margin:0;opacity:.7;font-size:11px;transform:translateY(-1px)}
-.nav{display:flex;gap:30px}
-.nav a{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.06em;color:#FFF8EC;position:relative;padding:7px 0 8px;transition:color .3s}
+.brand img{width:22px;height:22px;opacity:.92}
+.topbar.solid .brand em{background:linear-gradient(180deg,transparent,rgba(123,42,44,.45),transparent)}
+.brand em{display:inline-block;width:1px;height:16px;font-size:0;line-height:0;color:transparent;overflow:hidden;margin:0 4px;background:linear-gradient(180deg,transparent,rgba(220,196,155,.7),transparent)}
+.nav{display:flex;gap:34px;align-items:center}
+.nav a{font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.1em;color:rgba(255,248,236,.92);position:relative;padding:8px 0 9px;transition:color .3s}
 .topbar.solid .nav a{color:#4E463D}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold-lit);transform:scaleX(0);transform-origin:left;transition:transform .38s var(--ease)}
 .topbar.solid .nav a::after{background:var(--velvet)}
-.nav a:hover,.nav a.on{color:var(--gold-lit)}
+.nav a:hover,.nav a.on{color:#FFFCF5}
 .topbar.solid .nav a:hover,.topbar.solid .nav a.on{color:var(--velvet)}
 .nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
 
