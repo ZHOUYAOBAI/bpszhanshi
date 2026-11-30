@@ -73,9 +73,13 @@ main{position:relative;z-index:1}
 .hero-title{font-size:clamp(42px,7.5vw,104px);font-weight:700;line-height:1.08;letter-spacing:-.012em;color:var(--paper);opacity:0;filter:blur(8px);animation:inkIn 1.6s var(--ease) .45s forwards}
 .hero-title .yr{color:var(--gold-lit)}
 .hero-sub{font-size:clamp(15.5px,1.55vw,19px);color:rgba(247,243,237,.93);margin-top:28px;max-width:58ch;line-height:2.02;letter-spacing:.02em;opacity:0;animation:inkIn 1.3s var(--ease) .8s forwards}
-.hero-meta{display:flex;flex-wrap:wrap;gap:14px 38px;margin-top:50px;font-family:var(--sans);font-size:13px;letter-spacing:.03em;color:rgba(247,243,237,.82);opacity:0;animation:inkIn 1.3s var(--ease) 1.05s forwards}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px 38px;margin-top:34px;font-family:var(--sans);font-size:13px;letter-spacing:.03em;color:rgba(247,243,237,.82);opacity:0;animation:inkIn 1.3s var(--ease) 1.15s forwards}
 .hero-meta b{color:var(--paper);font-weight:600;margin-right:.55em;letter-spacing:.1em}
 .hero-meta .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold-lit);margin-right:8px;vertical-align:middle}
+.hero-stats{display:flex;gap:clamp(26px,4vw,58px);flex-wrap:wrap;margin-top:44px;opacity:0;animation:inkIn 1.3s var(--ease) 1s forwards}
+.hero-stats div{display:flex;flex-direction:column;gap:9px}
+.hero-stats b{font-family:var(--serif);font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1;color:#FFF6E6;letter-spacing:.01em}
+.hero-stats span{font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:rgba(247,238,226,.72)}
 .hero-cta{margin-top:42px;display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:inkIn 1.3s var(--ease) 1.2s forwards}
 .hero-cta a{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:13.5px;letter-spacing:.12em;padding:14px 30px;border:1px solid var(--gold);color:var(--gold-lit);transition:all .35s var(--ease)}
 .hero-cta a.solid{background:var(--paper);border-color:var(--paper);color:#8E1A1E}
@@ -113,7 +117,7 @@ main{position:relative;z-index:1}
 .tcard-name{font-size:21px;font-weight:700;letter-spacing:.04em;margin-bottom:8px;line-height:1.35}
 .tcard-place{font-family:var(--sans);font-size:12.5px;letter-spacing:.1em;color:var(--muted);margin-bottom:14px}
 .tcard-tag{font-size:14.5px;color:var(--muted);line-height:1.85;flex:1}
-.tcard-quote{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--serif);font-size:14px;letter-spacing:.02em;color:var(--ink);font-style:normal;line-height:1.85}
+.tcard-quote{margin-top:auto;padding-top:15px;margin-bottom:0;border-top:1px solid var(--line);font-family:var(--serif);font-size:14px;letter-spacing:.02em;color:var(--ink);font-style:normal;line-height:1.85}
 
 /* ── 开放剧目 ───────────────────────── */
 .open-lead{margin-top:26px;max-width:70ch;font-size:17.5px;line-height:2.02;color:var(--ink)}
@@ -162,7 +166,9 @@ main{position:relative;z-index:1}
 .matrix thead th:nth-child(4){color:var(--gold-lit)}
 .theme-stage .matrix-wrap{border-color:var(--line-light)}
 .theme-stage .matrix th,.theme-stage .matrix td{border-bottom-color:var(--line-light)}
-.theme-stage .matrix thead th{background:#78292B}
+.theme-stage .matrix thead th{background:#78292B;color:#FFF4E2;-webkit-font-smoothing:subpixel-antialiased}
+.matrix th:first-child,.matrix td:first-child{min-width:132px}
+.matrix thead th{font-size:15.5px;letter-spacing:.05em}
 .theme-stage .matrix tbody th{color:rgba(255,250,242,.92);font-weight:600}
 .theme-stage .matrix tbody td{color:rgba(255,253,248,.98)}
 .matrix tbody th{color:var(--faint);font-weight:400;letter-spacing:.04em;width:104px}
@@ -244,8 +250,11 @@ main{position:relative;z-index:1}
 .verse p{font-family:var(--serif);font-size:17px;line-height:2.08;letter-spacing:.03em;color:var(--ink);font-style:normal;margin:0}
 .theme-stage .verse p{color:rgba(247,243,237,.9)}
 
-.concept{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
-.c-card{border-top:2px solid var(--gold);padding-top:18px}
+.concept{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:26px}
+.c-card{position:relative;border-top:2px solid var(--gold);padding-top:20px}
+.c-card .c-num{display:block;font-family:var(--serif);font-size:13px;letter-spacing:.16em;color:var(--gold-dim);margin-bottom:26px}
+.c-card .c-h{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.02em;color:var(--ink);margin-bottom:12px}
+.c-card:hover{border-top-color:var(--velvet)}
 .c-h{font-family:var(--sans);font-size:12px;letter-spacing:.22em;color:var(--gold-dim);margin-bottom:10px}
 .theme-stage .c-h{color:var(--gold-lit)}
 .c-p{font-size:14.5px;color:var(--muted);line-height:1.8}
@@ -349,12 +358,18 @@ main{position:relative;z-index:1}
 .nation-lead{margin-top:30px;max-width:72ch;font-size:15.5px;line-height:2;color:var(--muted)}
 .map-figure{margin:0}
 .nation img,.nation svg{max-width:100%}
-.nation-grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:60px;align-items:center;margin-top:54px}
+.nation-grid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,.66fr);gap:52px;align-items:center;margin-top:54px}
 .map-frame{position:relative;background:linear-gradient(158deg,#FDFAF5 0%,#F3EADC 52%,#EEE2D1 100%);border:1px solid var(--line);padding:22px 22px 8px;box-shadow:0 22px 48px -34px rgba(94,30,24,.5)}
 .map-frame::before{content:"";position:absolute;inset:7px;border:1px solid rgba(184,155,104,.28);pointer-events:none}
 .cnmap{width:100%;height:auto;display:block;position:relative}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:88px}
+#apply>p.rv,#support>p.rv{color:rgba(247,243,237,.9)!important}
+#support .block p{color:rgba(247,243,237,.86)}
+#support .block p b{color:#FFF2DC}
+#support .block-h{color:var(--gold-lit)}
 .cnmap .prov{fill:#D9CBB4;stroke:#BFA77E;stroke-width:.75;transition:fill .5s var(--ease),stroke .5s}
-.cnmap .prov.is-live{fill:var(--velvet);stroke:#60120F;stroke-width:1.2;filter:drop-shadow(0 4px 10px rgba(140,31,34,.35))}
+.cnmap .prov.is-live{fill:#AB3436;stroke:#5C0F0D;stroke-width:1.3;filter:drop-shadow(0 6px 14px rgba(140,31,34,.45))}
 .cnmap .prov:not(.is-live):hover{fill:#E4D8C1}
 .cnmap .s-south{fill:#D9CBB4;stroke:#BFA77E;stroke-width:.55}
 .cnmap .s-cap{font-family:var(--sans);font-size:9px;fill:var(--gold-dim);letter-spacing:.14em;text-anchor:middle}
@@ -368,8 +383,8 @@ main{position:relative;z-index:1}
 
 .map-cap i.topic{background:#D2B389;border:1px solid #9A6B45}
 /* 已选题省份：暖赭色，可点击 */
-.cnmap .prov.is-topic{fill:#D2B389;stroke:#9A6B45;stroke-width:.9;cursor:pointer}
-.cnmap .prov.is-topic:hover{fill:#BE9159;stroke:#8E3134;stroke-width:1.15}
+.cnmap .prov.is-topic{fill:#DFC097;stroke:#A0703F;stroke-width:.85;cursor:pointer;transition:fill .35s var(--ease)}
+.cnmap .prov.is-topic:hover{fill:#C58F51;stroke:#7B2A2C;stroke-width:1.2}
 .cnmap .prov.is-live{cursor:pointer}
 .cnmap .prov.is-topic:focus-visible,.cnmap .prov.is-live:focus-visible{outline:none;stroke:#4E463D;stroke-width:1.6}
 .st-works li.more{color:var(--faint);font-family:var(--sans);font-size:12.5px;letter-spacing:.02em}
@@ -535,10 +550,10 @@ main{position:relative;z-index:1}
     <span class="lat">BPS</span><em>·</em><span class="cn">剧目工作室</span>
   </div>
   <div class="nav">
-    <a href="#preface">前言</a>
-    <a href="#team">主创</a>
-    <a href="#trio">三部曲</a>
+    <a href="#studio">工作室</a>
     <a href="#nation">布局</a>
+    <a href="#trio">云南篇</a>
+    <a href="#team">主创</a>
     <a href="#open">开放</a>
     <a href="#matrix">对照</a>
     <a href="#apply">申报</a>
@@ -557,115 +572,54 @@ main{position:relative;z-index:1}
     <img src="wenyiduo-site/assets/svg/emblem-harp.svg" alt="">
   </div>
   <div class="hero-inner">
-    <div class="hero-kicker">BPS REPERTORY STUDIO · 全国红色剧种 · 云南站</div>
-    <h1 class="hero-title">一部歌剧，<br>一个<span class="yr">年代</span>，<br>一种<span class="yr">选择</span>。</h1>
-    <p class="hero-sub">BPS 剧目工作室以全国红色剧种为创作版图。本页先呈云南篇——1928 查尼皮的马灯、1935 皎平渡的木船、1946 昆明的红烛，三个云南革命历史断面，是这部长序列的开头；从剧本初稿到音乐小样，一并摆在这里。</p>
+    <div class="hero-kicker">BPS REPERTORY STUDIO · 红色题材剧目创作</div>
+    <h1 class="hero-title">把红色题材，<br>做成<span class="yr">能直接排</span>的戏。</h1>
+    <p class="hero-sub">BPS 剧目工作室做三件事：写剧本、配音乐、把一部戏做到能进排练厅。不等委约——先把戏做出来，再找舞台。云南三部原创歌剧已经成型，全国三十个省份的选题已经立档。</p>
+    <div class="hero-stats">
+      <div><b>3</b><span>部原创歌剧</span></div>
+      <div><b>66</b><span>首唱段</span></div>
+      <div><b>18</b><span>段音乐 demo</span></div>
+      <div><b>30</b><span>省选题已立档</span></div>
+    </div>
     <div class="hero-meta">
-      <span><span class="dot"></span><b>题材</b>云南本土重大革命历史歌剧</span>
       <span><span class="dot"></span><b>编剧</b>白耀洲 · 孙子岚</span>
       <span><span class="dot"></span><b>音乐</b>彭侠颖 · 白耀洲</span>
-      <span><span class="dot"></span><b>时间</b>1928 — 1946 · 昆明</span>
+      <span><span class="dot"></span><b>驻地</b>昆明</span>
     </div>
     <div class="hero-cta">
-      <a class="solid" href="#trio">进入三部曲</a>
-      <a href="#show-1">先听试听</a>
+      <a class="solid" href="#nation">看全国布局</a>
+      <a href="#trio">进入云南篇</a>
     </div>
   </div>
 </section>
 
-<!-- 前言 -->
-<section class="section" id="preface">
-  <div class="sec-kicker">PREFACE</div>
-  <h2 class="sec-title">写在前面</h2>
-  <hr class="sec-rule">
-  <div class="block rv" style="max-width:72ch">
-    <p>各位老师好。有些想法用文字说更清楚，所以先把我们目前的情况写在这里。</p>
-    <p>今天拿出来的是三部红色歌剧的初稿。都还没定稿，但是这三个方向我心里基本有定数——如果选定一个方向，明年二月之前可以拿出定稿。今天想跟大家聊聊：我们为什么做这三部剧，现在做到哪一步了，未来可以往哪些方向走。</p>
-    <p>三部剧的历史事件全部发生在云南——查尼皮在蒙自，皎平渡在禄劝，至公堂在昆明。没有一部是"挂个云南名其实在外地"的。我们就是想把云南自己的红色故事，用云南自己的人、云南自己的音乐，写成舞台上的歌剧。</p>
-    <p>这三部剧，一部写建党初期云南地下党那批不到三十岁的年轻人怎么点起第一盏灯；一部写彝族青年怎么把私仇放下、把命交给红军，在金沙江七天七夜；一部写闻一多先生怎么从书斋走到至公堂，拍案讲完最后一次话。三个时代，三种气质——有马灯的沉郁，有火塘的炽烈，有红烛的燃烧。</p>
-    <p>今天把它们放在一起，不是说三部都要做。是想请各位老师从自己专业的角度看看，哪个方向更值得先立住——不管是从题材的戏剧张力、音乐的可行性、还是未来演出和推广的角度。我们这边三部剧的剧本初稿都已经有了，demo 也做了几首，可以先听一听。选定一个方向之后，我们会把它做扎实，做成一部能真正站在舞台上的戏。</p>
-    <p>再往远一点说，这三部剧不是孤立的三个项目——它是一个系列，也是工作室面向全国红色剧种布局的云南篇。如果第一部立住了，后面两部可以跟着做，先形成"云南红色三部曲"；在此基础上逐步向全国重大革命历史题材延展，围绕它做研究、做课题、做教学，做成一个能持续产出红色舞台作品的创作平台。</p>
-    <p>这个网站把三部剧客观地摆出来——讲了什么、谁在写、有哪些歌可以先听一听、未来可以往哪些方向申报和做课题。大家慢慢看。</p>
-    <p style="color:var(--muted);font-size:15px;margin-top:24px">—— 2026 年 11 月 5 日，昆明</p>
-  </div>
-</section>
-
-<!-- 主创 -->
-<section class="creative-team" id="team">
-  <div class="sec-kicker">CREATIVE TEAM · 暂定</div>
-  <h2 class="sec-title">主创阵容</h2>
-  <hr class="sec-rule">
-  <p style="color:var(--faint);font-size:13.5px;margin-top:16px;max-width:60ch">当前为工作室创作核心，后续将补充出品单位、艺术总监、指挥、舞美设计、灯光设计、服装设计等岗位。</p>
-
-  <div class="team-grid rv" style="margin-top:40px">
-    <div class="tm-card">
-      <div class="tm-role">编剧</div>
-      <div class="tm-name">白耀洲 · 孙子岚</div>
-      <div class="tm-desc">三部剧剧本创作、唱词与戏剧结构。</div>
-    </div>
-    <div class="tm-card">
-      <div class="tm-role">音乐</div>
-      <div class="tm-name">彭侠颖 · 白耀洲</div>
-      <div class="tm-desc">三部剧作曲、唱段与配乐设计。</div>
-    </div>
-  </div>
-</section>
+<!-- ===== 关于工作室 / 职能 ===== -->
 
 <section class="section" id="studio">
-  <div class="sec-kicker">ABOUT THE STUDIO</div>
-  <h2 class="sec-title">关于 BPS 剧目工作室</h2>
+  <div class="sec-kicker">WHAT WE DO · 工作室职能</div>
+  <h2 class="sec-title">一个工作室，<br>把一部戏从头做到能演</h2>
   <hr class="sec-rule">
-  <div class="block rv" style="max-width:74ch">
-    <p>BPS 剧目工作室专注舞台作品的原创剧本、音乐与演唱一体化创作，立足云南、面向全国，持续打磨重大革命历史题材与民族民间舞台作品。本页集中呈现工作室红色创作序列中的三部代表作——「云南红色三部曲」。</p>
-    <p>三部剧分别对应建党初期、长征时期、抗战胜利后三个历史阶段，地望均在云南：查尼皮、皎平渡、西南联大旧址。它们既可独立成剧，也可作为云南板块滚动推进；以此为起点，工作室将逐步向全国重大革命历史题材延展，其余题材作品另册呈现。</p>
+  <p class="sec-note">BPS 剧目工作室专注舞台作品的原创剧本、音乐与演唱一体化创作，立足云南、面向全国。不是接一个环节的活，是从头到尾自己扛。</p>
+
+  <div class="concept rv">
+    <div class="c-card"><span class="c-num">01</span><div class="c-h">原创剧本</div><div class="c-p">从史料爬梳到分场、唱词、台词，一部戏的文本自己写。云南三部歌剧的全本初稿都已完成，正在逐场打磨。</div></div>
+    <div class="c-card"><span class="c-num">02</span><div class="c-h">音乐与配器</div><div class="c-p">唱段、demo、分谱与配器一体推进。66 首唱段成型，18 段 demo 点开就能听。</div></div>
+    <div class="c-card"><span class="c-num">03</span><div class="c-h">排演交付</div><div class="c-p">按院团与高校的演员、场地、档期改本子，做到能直接进排练厅。</div></div>
+  </div>
+
+  <div class="block rv" style="margin-top:46px;max-width:74ch">
+    <p>方法很简单：<b>不等委约，先把戏做出来。</b>本子写到能读能排，音乐做到能听能弹，再交给有舞台的人。谁有学生、有剧场、有本地的红色故事，谁就先拿去用。</p>
+    <p>签署具体协议之后，我们按合作方的班底继续做：改剧本、补唱段、写分谱、跟排到首演。<b>三个月内交定稿。</b></p>
   </div>
 </section>
 
-<section class="section" id="trio">
-  <div class="sec-kicker">OVERVIEW · 全国序列 云南先行</div>
-  <h2 class="sec-title">三部剧，三种气质</h2>
-  <hr class="sec-rule">
-  <p class="sec-note">以下为部分展示：剧本为节选，音乐为 demo 片段。完整剧本、分谱与全本音乐在签署具体协议后提供，并由工作室继续跟进制作。</p>
-  <div class="trio">
-    <a class="tcard rv" href="#show-1">
-      <div class="tcard-emblem"><img src="wenyiduo-site/assets/svg/emblem-spot.svg" alt="星火"></div>
-      <div class="tcard-body">
-        <div class="tcard-yr">1928 — 2024 · 云南</div>
-        <div class="tcard-name">百年星语·破晓1928</div>
-        <div class="tcard-place">查尼皮 → 昆明 → 纪念馆</div>
-        <div class="tcard-tag">一盏马灯，从 1928 穿到 2024。血绢写给后来的人。</div>
-        <div class="tcard-quote">"第三颗星，空了一百年。"</div>
-      </div>
-    </a>
-    <a class="tcard rv" href="#show-2" style="transition-delay:90ms">
-      <div class="tcard-emblem"><img src="wenyiduo-site/assets/svg/emblem-wave.svg" alt="江水"></div>
-      <div class="tcard-body">
-        <div class="tcard-yr">1932 — 1935 · 滇北</div>
-        <div class="tcard-name">山河摆渡人</div>
-        <div class="tcard-place">彝寨火塘 → 皎平渡口</div>
-        <div class="tcard-tag">彝族青年阿木，把命交给红军；阿果怀里，是那张真假油布包。</div>
-        <div class="tcard-quote">"夜不渡皎平——三十七位船工，破了它。"</div>
-      </div>
-    </a>
-    <a class="tcard rv" href="#show-3" style="transition-delay:180ms">
-      <div class="tcard-emblem"><img src="wenyiduo-site/assets/svg/emblem-harp.svg" alt="诗歌"></div>
-      <div class="tcard-body">
-        <div class="tcard-yr">1946 · 昆明</div>
-        <div class="tcard-name">闻一多先生</div>
-        <div class="tcard-place">西南联大 → 至公堂 → 西仓坡</div>
-        <div class="tcard-tag">诗人拍案，最后一次讲演。一支红烛，从点燃到燃尽。</div>
-        <div class="tcard-quote">"正义是杀不完的，因为真理永远存在。"</div>
-      </div>
-    </a>
-  </div>
-</section>
+<!-- ===== 全国布局 ===== -->
 
-<!-- 全国布局 -->
 <section class="section nation" id="nation">
   <div class="sec-kicker">NATIONAL LAYOUT · 全国红色剧种布局</div>
   <h2 class="sec-title">一个云南站，<br>一张全国图</h2>
   <hr class="sec-rule">
-  <p class="nation-lead rv">BPS 剧目工作室要做的，不是一个省的几出戏，而是一套覆盖全国的红色剧种。我们按"省域篇章"逐个落地：云南站已攒出三部原创歌剧；其余省份依当地革命历史资源逐省立项，剧本线索正在调研，篇章筹备中。</p>
+  <p class="nation-lead rv">BPS 剧目工作室要做的，不是一个省的几出戏，而是一套覆盖全国的红色剧种。我们按"省域篇章"逐个落地：云南站已落地三部原创歌剧；其余 30 个省市区已按当地革命历史资源立好选题，处于题材储备阶段——签下授权，就能往下推进。</p>
 
   <div class="nation-grid">
     <figure class="map-figure rv">
@@ -707,112 +661,47 @@ main{position:relative;z-index:1}
   </div>
 </section>
 
-<!-- 开放剧目 -->
-<section class="section open" id="open">
-  <div class="sec-kicker">OPEN REPERTOIRE · 剧本与音乐先做好</div>
-  <h2 class="sec-title">不等委约，<br>先把戏做出来</h2>
+<!-- ===== 云南篇 · 三部剧 ===== -->
+
+<section class="section" id="trio">
+  <div class="sec-kicker">云南篇 · 三部原创歌剧</div>
+  <h2 class="sec-title">三部剧，三种气质</h2>
   <hr class="sec-rule">
-  <p class="open-lead rv">过去的做法是等。地方有红色资源，院团有演员和舞台，高校有学生和课堂——但要排一部新创歌剧，得先有委约、有立项、有创作经费，然后编剧和作曲家才进场。<b>立项到首演，一两年算快的。</b>很多好题材就卡在这一步：不是没人想排，是没有能直接排的东西。</p>
-  <p class="open-lead rv">我们把这个顺序倒过来。剧本先写到能读、能排，音乐先做成能听的 demo、能弹的谱子，做到八九成可以直接进排练厅。谁有舞台、谁有学生、谁有本地的红色故事，谁就先拿去用。工作室不靠一部戏的委约活着，靠把剧目做成公共品——这是我们从“云南三部曲”往“全国篇章”走的唯一现实路径。</p>
-
-  <div class="open-scope rv">
-    <div class="t">SCOPE · 现在展示的是哪一部分</div>
-    <p>这里摆出来的都是部分。三部剧的剧本目前只公开节选，音乐是 demo 片段——一段人声、一版钢琴或一版编曲，够听出气质和方向，还不够直接进排练厅。完整的全本、分谱与配器，要在双方签署具体协议之后，按合作方的演员条件、场地、经费和演出场景继续做：改剧本、补唱段、写分谱、跟排到首演。这一段路，工作室会一直跟着走。</p>
-  </div>
-
-  <div class="vs rv">
-    <div class="vs-col">
-      <div class="vs-tag">TRADITIONAL</div>
-      <div class="vs-h">传统委约：一切从立项开始</div>
-      <ul class="vs-list">
-        <li>先立项、再创作，创作费和制作费捆在一起报预算</li>
-        <li>从立项到首演，通常一年半到三年</li>
-        <li>一剧一版，换一座城市往往要重写重排</li>
-        <li>等戏的这几年，学生毕业了，年轻演员转行了</li>
-      </ul>
-    </div>
-    <div class="vs-col now">
-      <div class="vs-tag">BPS OPEN</div>
-      <div class="vs-h">我们的做法：戏先做好，再找舞台</div>
-      <ul class="vs-list">
-        <li>剧本、唱词、demo 先在工作室做到可读、可听（本站只放节选与片段）</li>
-        <li>签协议后交全本与分谱，院团直接进排练厅，排练周期自己定</li>
-        <li>一部戏出三种体量：全场版、选段版、音乐会版</li>
-        <li>按本地史实、方言与演员条件改编，工作室派人跟排</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="who rv">
-    <div class="who-item">
-      <div class="who-idx">01</div>
-      <div class="who-h">高校</div>
-      <div class="who-sub">音乐学院 · 戏剧影视 · 马克思主义学院</div>
-      <p class="who-p">思政课要案例，美育要作品，毕业大戏要拿得出手的剧目。学生排红色歌剧，最难的是没有合适的本子——<b>要么太大排不动，要么太概念唱不起来。</b>这里有三种体量可选：全场版做毕业大戏，选段版进思政课堂和艺术实践周，音乐会版适合声乐专业汇报。</p>
-    </div>
-    <div class="who-item">
-      <div class="who-idx">02</div>
-      <div class="who-h">院团</div>
-      <div class="who-sub">省市歌剧团 · 歌舞剧院 · 文旅演艺</div>
-      <p class="who-p">新创剧目立项难、周期长，是行业里的老问题。<b>现成的本子和分谱，能省掉最前面的两三年</b>，院团把力气放在导演、舞美和演员身上。也可以做成驻场版，配合本地纪念馆、党史馆的展陈长期演。</p>
-    </div>
-    <div class="who-item">
-      <div class="who-idx">03</div>
-      <div class="who-h">地方</div>
-      <div class="who-sub">纪念馆 · 党史部门 · 文旅单位</div>
-      <p class="who-p">每个县都有红色资源，但不是每个县都养得起一个创作团队。<b>史实由地方提供，戏由工作室提供</b>，两边合起来就是一台站得住的演出——纪念日、主题教育、红色旅游线路都用得上。</p>
-    </div>
-  </div>
-
-  <div class="steps rv">
-    <div class="step">
-      <div class="step-n">STEP 01</div>
-      <div class="step-h">选一部</div>
-      <p class="step-p">读剧本节选、听 demo，确定题材与体量：全场版、选段版，还是音乐会版。</p>
-    </div>
-    <div class="step">
-      <div class="step-n">STEP 02</div>
-      <div class="step-h">申请排练授权</div>
-      <p class="step-p">拿到剧本全文、唱词、钢琴伴奏与乐队分谱、demo 音频，签排练授权，学生和院团都能排。</p>
-    </div>
-    <div class="step">
-      <div class="step-n">STEP 03</div>
-      <div class="step-h">本地化与联合制作</div>
-      <p class="step-p">按本地史实、方言、民族音乐和演员条件调整唱段，工作室派人跟排，联合署名、联合制作。</p>
-    </div>
-  </div>
-
-  <div class="policy rv">
-    <p>这些戏写的是党的历史，唱的是那些人在关键时刻怎么选。把红色资源用好、把红色故事讲活，本来就是文艺工作者和高校的分内事——“用好红色资源，赓续红色血脉”是这些年从上到下都在讲的事；高校在推“大思政课”与美育，院团在找立得住的新创剧目，地方在找能长期演下去的红色作品。我们能做的那一段很具体：<b>把剧本和音乐先做出来，让有舞台的人少走几年弯路。</b></p>
-  </div>
-  <p class="open-foot">本站所展示的剧本为节选、音乐为 demo 片段，版权归 BPS 剧目工作室及作者所有；完整文本、分谱与后续制作，以双方签署的协议为准。排练、改编、演出授权另行签署，教学与非商业排练可协商。</p>
-</section>
-
-<section class="section theme-stage" id="matrix">
-  <div class="sec-kicker">COMPARISON</div>
-  <h2 class="sec-title">一张表，看清楚差别</h2>
-  <hr class="sec-rule">
-  <div class="matrix-wrap rv">
-    <table class="matrix">
-      <thead><tr><th>维度</th><th>《百年星语·破晓1928》</th><th>《山河摆渡人》</th><th>《闻一多先生》</th></tr></thead>
-      <tbody>
-        <tr><th>年代跨度</th><td>1928 — 1930 — 2024（跨时空）</td><td>1932 — 1935 — 2009（跨时空）</td><td>1946（集中于 7·11—7·15）</td></tr>
-        <tr><th>地点</th><td>查尼皮茅屋 → 昆明 → 纪念馆</td><td>滇北彝寨 → 扎西 → 昆明 → 皎平渡</td><td>昆明·联大 → 至公堂 → 西仓坡</td></tr>
-        <tr><th>核心事件</th><td>中共云南一大、吴澄李国柱夫妇就义</td><td>巧渡金沙江、龙云献图、彝寨军民同心</td><td>李公朴遇刺、最后一次讲演、闻一多殉难</td></tr>
-        <tr><th>题材气质</th><td>星火相传 · 跨时空对话</td><td>军民同心 · 彝家儿女</td><td>文人殉道 · 民主斗士</td></tr>
-        <tr><th>叙事结构</th><td>现代线（2024 纪念馆）× 历史线（1928-30）双线交织</td><td>六幕顺叙（1932 火塘→2009 纪念碑）</td><td>序幕+三幕+尾声（集中于 7·11—7·15 五天）</td></tr>
-        <tr><th>主角设定</th><td>历史真实烈士 + 当代青年群像</td><td>阿木、阿果（彝族青年，艺术虚构）</td><td>闻一多（真实历史人物）</td></tr>
-        <tr><th>核心意象</th><td>马灯 · 血绢 · 第三颗星</td><td>火塘 · 红绳骨哨 · 凤凰帕子 · 木船</td><td>红烛 · 山茶 · 书斋 · 油灯</td></tr>
-        <tr><th>唱段规模</th><td>26 首 · 20 余位角色</td><td>40 首 · 10 位角色</td><td>十余段唱段 · 12 位角色</td></tr>
-        <tr><th>情感基调</th><td>沉郁 — 昂扬 — 跨时空回声</td><td>炽烈 — 悲壮 — 温暖收束</td><td>庄严 — 悲愤 — 燃烧</td></tr>
-        <tr><th>音乐设想</th><td>室内乐 + 现代电子音色（跨时空）</td><td>彝族民歌 + 船工号子交响化</td><td>美声咏叹 + 室内乐</td></tr>
-        <tr><th>完成度</th><td>剧本初稿 · 26 首 · 站点已搭<br>签署协议后 3 个月内定稿</td><td>剧本初稿 · 40 首 · 站点已搭<br>签署协议后 3 个月内定稿</td><td>V4.1 初稿 · 站点已搭<br>签署协议后 3 个月内定稿</td></tr>
-      </tbody>
-    </table>
+  <p class="sec-note">以下为部分展示：剧本为节选，音乐为 demo 片段。完整剧本、分谱与全本音乐在签署具体协议后提供，并由工作室继续跟进制作。</p>
+  <div class="trio">
+    <a class="tcard rv" href="#show-1">
+      <div class="tcard-emblem"><img src="wenyiduo-site/assets/svg/emblem-spot.svg" alt="星火"></div>
+      <div class="tcard-body">
+        <div class="tcard-yr">1928 — 2024 · 云南</div>
+        <div class="tcard-name">百年星语·破晓1928</div>
+        <div class="tcard-place">查尼皮 → 昆明 → 纪念馆</div>
+        <div class="tcard-tag">一盏马灯，从 1928 穿到 2024。血绢写给后来的人。</div>
+        <div class="tcard-quote">"第三颗星，空了一百年。"</div>
+      </div>
+    </a>
+    <a class="tcard rv" href="#show-2" style="transition-delay:90ms">
+      <div class="tcard-emblem"><img src="wenyiduo-site/assets/svg/emblem-wave.svg" alt="江水"></div>
+      <div class="tcard-body">
+        <div class="tcard-yr">1932 — 1935 · 滇北</div>
+        <div class="tcard-name">山河摆渡人</div>
+        <div class="tcard-place">彝寨火塘 → 皎平渡口</div>
+        <div class="tcard-tag">彝族青年阿木，把命交给红军；阿果怀里，是那张真假油布包。</div>
+        <div class="tcard-quote">"夜不渡皎平——三十七位船工，破了它。"</div>
+      </div>
+    </a>
+    <a class="tcard rv" href="#show-3" style="transition-delay:180ms">
+      <div class="tcard-emblem"><img src="wenyiduo-site/assets/svg/emblem-harp.svg" alt="诗歌"></div>
+      <div class="tcard-body">
+        <div class="tcard-yr">1946 · 昆明</div>
+        <div class="tcard-name">闻一多先生</div>
+        <div class="tcard-place">西南联大 → 至公堂 → 西仓坡</div>
+        <div class="tcard-tag">诗人拍案，最后一次讲演。一支红烛，从点燃到燃尽。</div>
+        <div class="tcard-quote">"正义是杀不完的，因为真理永远存在。"</div>
+      </div>
+    </a>
   </div>
 </section>
 
-<!-- ============ NO.1 百年星语·破晓1928 ============ -->
 <section class="show-section" id="show-1">
   <img class="show-emblem" src="wenyiduo-site/assets/svg/emblem-spot.svg" alt="">
   <div class="show-head rv">
@@ -919,7 +808,6 @@ main{position:relative;z-index:1}
   </div>
 </section>
 
-<!-- ============ NO.2 山河摆渡人 ============ -->
 <section class="show-section theme-stage" id="show-2">
   <img class="show-emblem" src="wenyiduo-site/assets/svg/emblem-wave.svg" alt="">
   <div class="show-head rv">
@@ -1037,7 +925,6 @@ main{position:relative;z-index:1}
   </div>
 </section>
 
-<!-- ============ NO.3 闻一多先生 ============ -->
 <section class="show-section" id="show-3">
   <img class="show-emblem" src="wenyiduo-site/assets/svg/emblem-harp.svg" alt="">
   <div class="show-head rv">
@@ -1142,12 +1029,154 @@ main{position:relative;z-index:1}
   </div>
 </section>
 
-<!-- 申报对照 -->
-<section class="section theme-stage" id="apply">
-  <div class="sec-kicker">国家艺术基金 · 申报维度对照</div>
-  <h2 class="sec-title">客观陈列，供比选</h2>
+<!-- ===== 为什么做这三部 ===== -->
+
+<section class="section" id="preface">
+  <div class="sec-kicker">WHY THESE THREE · 为什么从云南开始</div>
+  <h2 class="sec-title">红色题材不缺故事，<br>缺能直接排的本子</h2>
   <hr class="sec-rule">
-  <p class="rv" style="color:var(--muted);margin-top:24px;max-width:78ch;font-size:16.5px;line-height:2">下表按国家艺术基金舞台艺术创作项目常见评审维度，对照三部剧的客观事实。不做打分，不下结论，供专家从云南民族大学办学定位与资源禀赋出发自行判断。</p>
+  <div class="block rv" style="max-width:72ch">
+    <p>云南这块地方的红色历史密度，比自己以为的高。1928 年查尼皮的茅屋、1935 年皎平渡的渡口、1946 年昆明至公堂的讲台——三个坐标隔了十几年，却把建党、长征、民主斗争三个阶段都写进了同一片山。</p>
+    <p>三部剧的历史事件全部发生在云南：查尼皮在蒙自，皎平渡在禄劝，至公堂在昆明。没有一部是"挂个云南名、其实在外地"。用云南自己的故事、云南自己的音乐，写成能站上舞台的歌剧。</p>
+    <p>三部写三种人。一部写建党初期云南地下党那批不到三十岁的年轻人，怎么在茅屋里点起第一盏灯；一部写彝族青年怎么把私仇放下、把命交给红军，在金沙江上七天七夜；一部写闻一多怎么从书斋走到至公堂，拍案讲完最后一次话。三种气质——马灯的沉郁，火塘的炽烈，红烛的燃烧。</p>
+    <p>很多地方不缺题材，缺的是能直接排的东西：从立项到首演常常要一两年，好题材就卡在这一步。我们把顺序倒过来——<b>先把戏做出来，做到能读、能听、能进排练厅，再找舞台。</b></p>
+    <p>三部不是三个孤立项目，是一个系列，也是工作室全国布局的云南篇。云南立住，再往全国走——三十个省份的选题已经立档。</p>
+    <p>这个站把三部戏摊开：讲什么、谁在写、哪些段落可以先听、可以和谁合作。</p>
+    <p style="color:var(--muted);font-size:15px;margin-top:24px">—— 2026 年 11 月 5 日，昆明</p>
+  </div>
+</section>
+
+<!-- ===== 主创 ===== -->
+
+<section class="creative-team" id="team">
+  <div class="sec-kicker">CREATIVE TEAM · 暂定</div>
+  <h2 class="sec-title">主创阵容</h2>
+  <hr class="sec-rule">
+  <p style="color:var(--faint);font-size:13.5px;margin-top:16px;max-width:60ch">当前为工作室创作核心，后续将补充出品单位、艺术总监、指挥、舞美设计、灯光设计、服装设计等岗位。</p>
+
+  <div class="team-grid rv" style="margin-top:40px">
+    <div class="tm-card">
+      <div class="tm-role">编剧</div>
+      <div class="tm-name">白耀洲 · 孙子岚</div>
+      <div class="tm-desc">三部剧剧本创作、唱词与戏剧结构。</div>
+    </div>
+    <div class="tm-card">
+      <div class="tm-role">音乐</div>
+      <div class="tm-name">彭侠颖 · 白耀洲</div>
+      <div class="tm-desc">三部剧作曲、唱段与配乐设计。</div>
+    </div>
+  </div>
+</section>
+
+<section class="section open" id="open">
+  <div class="sec-kicker">OPEN REPERTOIRE · 剧本与音乐先做好</div>
+  <h2 class="sec-title">不等委约，<br>先把戏做出来</h2>
+  <hr class="sec-rule">
+  <p class="open-lead rv">过去的做法是等。地方有红色资源，院团有演员和舞台，高校有学生和课堂——但要排一部新创歌剧，得先有委约、有立项、有创作经费，然后编剧和作曲家才进场。<b>立项到首演，一两年算快的。</b>很多好题材就卡在这一步：不是没人想排，是没有能直接排的东西。</p>
+  <p class="open-lead rv">我们把这个顺序倒过来。剧本先写到能读、能排，音乐先做成能听的 demo、能弹的谱子，做到八九成可以直接进排练厅。谁有舞台、谁有学生、谁有本地的红色故事，谁就先拿去用。工作室不靠一部戏的委约活着，靠把剧目做成公共品——这是我们从“云南三部曲”往“全国篇章”走的唯一现实路径。</p>
+
+  <div class="open-scope rv">
+    <div class="t">SCOPE · 现在展示的是哪一部分</div>
+    <p>这里摆出来的都是部分。三部剧的剧本目前只公开节选，音乐是 demo 片段——一段人声、一版钢琴或一版编曲，够听出气质和方向，还不够直接进排练厅。完整的全本、分谱与配器，要在双方签署具体协议之后，按合作方的演员条件、场地、经费和演出场景继续做：改剧本、补唱段、写分谱、跟排到首演。这一段路，工作室会一直跟着走。</p>
+  </div>
+
+  <div class="vs rv">
+    <div class="vs-col">
+      <div class="vs-tag">TRADITIONAL</div>
+      <div class="vs-h">传统委约：一切从立项开始</div>
+      <ul class="vs-list">
+        <li>先立项、再创作，创作费和制作费捆在一起报预算</li>
+        <li>从立项到首演，通常一年半到三年</li>
+        <li>一剧一版，换一座城市往往要重写重排</li>
+        <li>等戏的这几年，学生毕业了，年轻演员转行了</li>
+      </ul>
+    </div>
+    <div class="vs-col now">
+      <div class="vs-tag">BPS OPEN</div>
+      <div class="vs-h">我们的做法：戏先做好，再找舞台</div>
+      <ul class="vs-list">
+        <li>剧本、唱词、demo 先在工作室做到可读、可听（本站只放节选与片段）</li>
+        <li>签协议后交全本与分谱，院团直接进排练厅，排练周期自己定</li>
+        <li>一部戏出三种体量：全场版、选段版、音乐会版</li>
+        <li>按本地史实、方言与演员条件改编，工作室派人跟排</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="who rv">
+    <div class="who-item">
+      <div class="who-idx">01</div>
+      <div class="who-h">高校</div>
+      <div class="who-sub">音乐学院 · 戏剧影视 · 马克思主义学院</div>
+      <p class="who-p">思政课要案例，美育要作品，毕业大戏要拿得出手的剧目。学生排红色歌剧，最难的是没有合适的本子——<b>要么太大排不动，要么太概念唱不起来。</b>这里有三种体量可选：全场版做毕业大戏，选段版进思政课堂和艺术实践周，音乐会版适合声乐专业汇报。</p>
+    </div>
+    <div class="who-item">
+      <div class="who-idx">02</div>
+      <div class="who-h">院团</div>
+      <div class="who-sub">省市歌剧团 · 歌舞剧院 · 文旅演艺</div>
+      <p class="who-p">新创剧目立项难、周期长，是行业里的老问题。<b>现成的本子和分谱，能省掉最前面的两三年</b>，院团把力气放在导演、舞美和演员身上。也可以做成驻场版，配合本地纪念馆、党史馆的展陈长期演。</p>
+    </div>
+    <div class="who-item">
+      <div class="who-idx">03</div>
+      <div class="who-h">地方</div>
+      <div class="who-sub">纪念馆 · 党史部门 · 文旅单位</div>
+      <p class="who-p">每个县都有红色资源，但不是每个县都养得起一个创作团队。<b>史实由地方提供，戏由工作室提供</b>，两边合起来就是一台站得住的演出——纪念日、主题教育、红色旅游线路都用得上。</p>
+    </div>
+  </div>
+
+  <div class="steps rv">
+    <div class="step">
+      <div class="step-n">STEP 01</div>
+      <div class="step-h">选一部</div>
+      <p class="step-p">读剧本节选、听 demo，确定题材与体量：全场版、选段版，还是音乐会版。</p>
+    </div>
+    <div class="step">
+      <div class="step-n">STEP 02</div>
+      <div class="step-h">申请排练授权</div>
+      <p class="step-p">拿到剧本全文、唱词、钢琴伴奏与乐队分谱、demo 音频，签排练授权，学生和院团都能排。</p>
+    </div>
+    <div class="step">
+      <div class="step-n">STEP 03</div>
+      <div class="step-h">本地化与联合制作</div>
+      <p class="step-p">按本地史实、方言、民族音乐和演员条件调整唱段，工作室派人跟排，联合署名、联合制作。</p>
+    </div>
+  </div>
+
+  <div class="policy rv">
+    <p>这些戏写的是党的历史，唱的是那些人在关键时刻怎么选。把红色资源用好、把红色故事讲活，本来就是文艺工作者和高校的分内事——“用好红色资源，赓续红色血脉”是这些年从上到下都在讲的事；高校在推“大思政课”与美育，院团在找立得住的新创剧目，地方在找能长期演下去的红色作品。我们能做的那一段很具体：<b>把剧本和音乐先做出来，让有舞台的人少走几年弯路。</b></p>
+  </div>
+  <p class="open-foot">本站所展示的剧本为节选、音乐为 demo 片段，版权归 BPS 剧目工作室及作者所有；完整文本、分谱与后续制作，以双方签署的协议为准。排练、改编、演出授权另行签署，教学与非商业排练可协商。</p>
+</section>
+
+<section class="section theme-stage" id="matrix">
+  <div class="sec-kicker">COMPARISON</div>
+  <h2 class="sec-title">一张表，看清楚差别</h2>
+  <hr class="sec-rule">
+  <div class="matrix-wrap rv">
+    <table class="matrix">
+      <thead><tr><th>维度</th><th>《百年星语·破晓1928》</th><th>《山河摆渡人》</th><th>《闻一多先生》</th></tr></thead>
+      <tbody>
+        <tr><th>年代跨度</th><td>1928 — 1930 — 2024（跨时空）</td><td>1932 — 1935 — 2009（跨时空）</td><td>1946（集中于 7·11—7·15）</td></tr>
+        <tr><th>地点</th><td>查尼皮茅屋 → 昆明 → 纪念馆</td><td>滇北彝寨 → 扎西 → 昆明 → 皎平渡</td><td>昆明·联大 → 至公堂 → 西仓坡</td></tr>
+        <tr><th>核心事件</th><td>中共云南一大、吴澄李国柱夫妇就义</td><td>巧渡金沙江、龙云献图、彝寨军民同心</td><td>李公朴遇刺、最后一次讲演、闻一多殉难</td></tr>
+        <tr><th>题材气质</th><td>星火相传 · 跨时空对话</td><td>军民同心 · 彝家儿女</td><td>文人殉道 · 民主斗士</td></tr>
+        <tr><th>叙事结构</th><td>现代线（2024 纪念馆）× 历史线（1928-30）双线交织</td><td>六幕顺叙（1932 火塘→2009 纪念碑）</td><td>序幕+三幕+尾声（集中于 7·11—7·15 五天）</td></tr>
+        <tr><th>主角设定</th><td>历史真实烈士 + 当代青年群像</td><td>阿木、阿果（彝族青年，艺术虚构）</td><td>闻一多（真实历史人物）</td></tr>
+        <tr><th>核心意象</th><td>马灯 · 血绢 · 第三颗星</td><td>火塘 · 红绳骨哨 · 凤凰帕子 · 木船</td><td>红烛 · 山茶 · 书斋 · 油灯</td></tr>
+        <tr><th>唱段规模</th><td>26 首 · 20 余位角色</td><td>40 首 · 10 位角色</td><td>十余段唱段 · 12 位角色</td></tr>
+        <tr><th>情感基调</th><td>沉郁 — 昂扬 — 跨时空回声</td><td>炽烈 — 悲壮 — 温暖收束</td><td>庄严 — 悲愤 — 燃烧</td></tr>
+        <tr><th>音乐设想</th><td>室内乐 + 现代电子音色（跨时空）</td><td>彝族民歌 + 船工号子交响化</td><td>美声咏叹 + 室内乐</td></tr>
+        <tr><th>完成度</th><td>剧本初稿 · 26 首 · 站点已搭<br>签署协议后 3 个月内定稿</td><td>剧本初稿 · 40 首 · 站点已搭<br>签署协议后 3 个月内定稿</td><td>V4.1 初稿 · 站点已搭<br>签署协议后 3 个月内定稿</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section theme-stage" id="apply" style="--stage-2:#7B2A2C;border-top:1px solid rgba(220,196,155,.28)">
+  <div class="sec-kicker">国家艺术基金 · 申报维度对照</div>
+  <h2 class="sec-title">按评审维度，<br>逐项对照</h2>
+  <hr class="sec-rule">
+  <p class="rv" style="color:var(--muted);margin-top:24px;max-width:78ch;font-size:16.5px;line-height:2">下表按国家艺术基金舞台艺术创作项目的常见评审维度，对照三部剧的客观事实。不打分、不下结论，供有合作意向的院团与院校按自身定位和资源自行判断。</p>
   <div class="matrix-wrap rv" style="margin-top:30px">
     <table class="matrix">
       <thead><tr><th>评审维度</th><th>《百年星语·破晓1928》</th><th>《山河摆渡人》</th><th>《闻一多先生》</th></tr></thead>
@@ -1157,7 +1186,7 @@ main{position:relative;z-index:1}
         <tr><th>民族元素</th><td>以党史为主，民族元素较弱</td><td>彝族主角、彝寨火塘、彝族民歌基调</td><td>汉族知识分子题材，民族元素弱</td></tr>
         <tr><th>跨时空当代性</th><td>现代线（2024 纪念馆）× 历史线（1928—1930）双线交织</td><td>尾幕 2009 纪念碑回望，主体顺叙</td><td>集中于 1946.7.11—7.15 五天</td></tr>
         <tr><th>剧本完成度</th><td>剧本初稿 · 26 首 · 站点已搭<br>签署协议后 3 个月内定稿</td><td>剧本初稿 · 40 首 · 站点已搭<br>签署协议后 3 个月内定稿</td><td>V4.1 初稿 · 站点已搭<br>签署协议后 3 个月内定稿</td></tr>
-        <tr><th>演出团队匹配（民大）</th><td>室内乐 + 朗诵 + 青年合唱，声乐系 / 舞蹈系均可参与</td><td>彝族合唱团 + 民族舞蹈 + 三弦 / 芦笙，最贴合民大民族艺术资源</td><td>美声独唱 + 室内乐，声乐系歌剧方向主导</td></tr>
+        <tr><th>演出团队匹配</th><td>室内乐 + 朗诵 + 青年合唱，声乐系 / 舞蹈系均可参与</td><td>彝族合唱团 + 民族舞蹈 + 三弦 / 芦笙，最贴合民大民族艺术资源</td><td>美声独唱 + 室内乐，声乐系歌剧方向主导</td></tr>
         <tr><th>舞美与制作成本</th><td>转台双线（纪念馆展柜 / 1928 茅屋），中等</td><td>金沙江斜坡、真船道具、火塘、彝寨布景，较高</td><td>书斋 / 灵堂 / 至公堂三景，最低</td></tr>
         <tr><th>高校思政适配</th><td>建党初期 + 当代青年对话，"百年回望"主题直接对应</td><td>长征精神 + 民族团结 + 军民鱼水情</td><td>"一二·一"运动 + 民主斗士 + 爱国知识分子</td></tr>
         <tr><th>政策口径</th><td>建党精神、云南地方党史、青年理想信念</td><td>长征精神、铸牢中华民族共同体意识</td><td>爱国民主统一战线、西南联大精神</td></tr>
@@ -1166,7 +1195,6 @@ main{position:relative;z-index:1}
   </div>
 </section>
 
-<!-- 多元路径 -->
 <section class="section" id="paths">
   <div class="sec-kicker">POSSIBLE PATHS</div>
   <h2 class="sec-title">可以走的几条路</h2>
@@ -1215,56 +1243,54 @@ main{position:relative;z-index:1}
   </div>
 </section>
 
-<!-- 院校支持 -->
 <section class="section theme-stage" id="support">
-  <div class="sec-kicker">WHAT WE NEED</div>
-  <h2 class="sec-title">要把这部剧排出来，需要学校支持这些</h2>
+  <div class="sec-kicker">HOW WE WORK TOGETHER</div>
+  <h2 class="sec-title">我们出戏，<br>合作方出舞台</h2>
   <hr class="sec-rule">
-  <p class="rv" style="color:var(--muted);margin-top:24px;max-width:78ch;font-size:16.5px;line-height:2">剧本和音乐我们自己能写，demo 我们自己能做。但要把它从稿子变成舞台上的戏，从首演到后面能走到省里、走到国家艺术基金的申报舞台上，需要学校这边给一些实际支持。列出来，看看哪些能给、哪些暂时有困难。</p>
+  <p class="rv" style="color:var(--muted);margin-top:24px;max-width:78ch;font-size:16.5px;line-height:2">剧本和音乐我们自己扛，demo 我们自己做，做八九成再交出去。剩下的一成，要靠合作方在场地、演员、立项这三件事上搭把手。提前说清楚，是为了双方一开始就知道要投入什么。</p>
 
   <div class="block rv">
     <div class="block-h">一 · 场地与硬件</div>
-    <p><b style="color:var(--ink)">日常排练场地</b>——一部歌剧排下来，从围读、分场排、联排到合成，至少需要三个月到半年的稳定排练空间。需要一间足够大的排练厅（能放下合唱队+乐队+舞景模型），旁边配琴房和声乐小教室，方便独唱演员单独抠细节。</p>
-    <p><b style="color:var(--ink)">首演剧场</b>——首演至少需要一个 500-800 座的剧场，带基本灯光吊杆、乐池或侧台乐队位。不用很大，但要能完成完整合成。</p>
-    <p><b style="color:var(--ink)">办公与创作空间</b>——编剧、作曲需要固定的地方开会、对谱、走流程。具体怎么安排，看学校条件。</p>
+    <p><b style="color:var(--ink)">日常排练场地</b>——一部歌剧排下来，从围读、分场排、联排到合成，至少需要三个月到半年的稳定排练空间。需要一间能放下合唱队、乐队和舞景模型的排练厅，旁边配琴房和声乐小教室，方便独唱演员单独抠细节。</p>
+    <p><b style="color:var(--ink)">首演剧场</b>——首演至少需要 500—800 座的剧场，带基本灯光吊杆、乐池或侧台乐队位。不用很大，但要能完成完整合成。</p>
+    <p><b style="color:var(--ink)">办公与创作空间</b>——编剧、作曲需要固定的地方开会、对谱、走流程。具体怎么安排，看合作方条件。</p>
   </div>
 
   <div class="block rv">
-    <div class="block-h">二 · 学生与师资</div>
-    <p><b style="color:var(--ink)">学生演员与合唱队</b>——三部剧都需要学生参与合唱、群众角色、乐队队员。希望参与排演的学生能算思政课实践学分——排演过程本身就是最好的思政课，不是额外加的负担。学生边排边学，比坐在教室里听党课记得牢。</p>
-    <p><b style="color:var(--ink)">校内师资配合</b>——声乐老师带独唱、钢琴老师带合唱、舞蹈老师带形体，这些我们可以自己协调，但希望学校在工作量认定上能支持——排演占老师大量时间，不能全算在义务劳动里。</p>
+    <div class="block-h">二 · 演员与师资</div>
+    <p><b style="color:var(--ink)">学生演员与合唱队</b>——三部剧都需要学生参与合唱、群众角色、乐队声部。参与排演的学生最好能计实践学分——排演过程本身就是最好的思政课，不该被当成额外负担。</p>
+    <p><b style="color:var(--ink)">校内师资配合</b>——声乐老师带独唱、钢琴老师带合唱、舞蹈老师带形体。希望在工作量认定上能有说法——排演占老师大量时间，不能全靠义务劳动。</p>
   </div>
 
   <div class="block rv">
     <div class="block-h">三 · 实践教学与研学</div>
-    <p><b style="color:var(--ink)">红色研学基地对接</b>——每部剧都对应真实红色地标（查尼皮、皎平渡、西南联大旧址）。希望学校能把这些地方纳入实践教学基地，排演期间带学生去实地看一次、站一站、想一想——比对着剧本讲十遍都管用。</p>
-    <p><b style="color:var(--ink)">思政课配套</b>——剧排出来之后，不只是演完就完了。希望能配套做成思政课教学案例，让后面每届学生都能通过这部剧了解这段历史。</p>
+    <p><b style="color:var(--ink)">红色地标对接</b>——每部剧都对应真实地标（查尼皮、皎平渡、西南联大旧址）。若能把它们纳入实践教学基地，排演期间带学生去实地站一次，比对着剧本讲十遍都管用。</p>
+    <p><b style="color:var(--ink)">思政课配套</b>——戏排出来不只是演完就完了。配套做成教学案例，后面每一届学生都能通过这部剧进入这段历史。</p>
   </div>
 
   <div class="block rv">
-    <div class="block-h">四 · 立项与经费配套</div>
-    <p><b style="color:var(--ink)">校级立项</b>——希望学校先给一个校级立项名分，不管钱多钱少，有了名分后面申报省级、国家级基金才有依托。</p>
-    <p><b style="color:var(--ink)">启动经费</b>——前期剧本打磨、乐谱制作、小样录制、服装道具初版，需要一笔启动经费。不用多，够把第一步走起来就行。</p>
-    <p><b style="color:var(--ink)">后续申报支持</b>——后面申报国家艺术基金、省文艺精品项目，希望学校在申报材料盖章、团队署名、单位资质上给支持。</p>
+    <div class="block-h">四 · 立项与经费</div>
+    <p><b style="color:var(--ink)">立项名分</b>——先有一个校级或院团立项，不管钱多钱少。有了名分，后面申报省级、国家级基金才有依托。</p>
+    <p><b style="color:var(--ink)">启动经费</b>——前期剧本打磨、乐谱制作、小样录制、服装道具初版，需要一笔启动经费。够把第一步走起来就行。</p>
+    <p><b style="color:var(--ink)">申报支持</b>——申报国家艺术基金、省文艺精品项目时，在材料盖章、团队署名、单位资质上配合。</p>
   </div>
 
   <div class="block rv" style="border-left:3px solid var(--gold-lit);padding-left:20px">
-    <div class="block-h" style="color:var(--gold-lit)">总结</div>
-    <p>上面列的这些，核心就是场地、学生、名分三样。如果这部剧落地贵校，这些基本的支持能不能给得到？只要有了这些，剧本和音乐我们自己往前推。后面申报基金、找演出团队、做市场推广，都有学校这个平台撑着。</p>
+    <div class="block-h" style="color:var(--gold-lit)">说到底</div>
+    <p>核心是场地、学生、名分三样。这三样给得到，剧本和音乐我们往前推；申报基金、找演出团队、做推广，用合作方的平台一起做。谁有学生、有剧场、有本地的红色故事，谁就先拿去用。</p>
   </div>
 </section>
 
-<!-- 下一步 -->
 <section class="section" id="next">
-  <div class="sec-kicker">NEXT STEPS</div>
-  <h2 class="sec-title">定了方向，接下来怎么走</h2>
+  <div class="sec-kicker">HOW TO START</div>
+  <h2 class="sec-title">定了一部戏，<br>第一步做什么</h2>
   <hr class="sec-rule">
   <div class="block rv" style="max-width:72ch;margin-top:40px">
-    <p>今天如果定了方向，接下来从剧本到舞台，大致会经过这几步：剧本定稿 → 立项申报 → 排练合成 → 首演。</p>
-    <p>但有两件事得赶在最前面：<b style="color:var(--ink)">第一，做这件事的主要执行团队要尽快定下来</b>——谁来当导演、谁来当指挥、舞美谁负责，这些人不定，后面所有事都推不动。<b style="color:var(--ink)">第二，可以参演的同学，他们的声音和形象条件要尽快过一遍。</b>学生的声部、音色、形象气质，直接决定我们怎么写曲子、怎么塑造人物。声音和形象具象化了，音乐和剧本才能真正定稿——不然都是纸上谈兵。</p>
-    <p>所以第一步，可能需要学校帮忙：一方面推荐合适的老师和团队成员，另一方面安排一批学生试唱面试，让我们先听一听、看一看。</p>
-    <p>每一步具体怎么排时间、哪些节点由学校主导、哪些节点由我们团队推进，希望听听各位老师的意见——毕竟学校这边的节奏和审批流程，我们不熟悉，也需要学校来定。</p>
-    <p style="color:var(--muted);font-size:15px;margin-top:24px">今天就先汇报到这里。后面怎么推进，等各位老师指导。</p>
+    <p>从剧本到首演，大致六步：<b style="color:var(--ink)">定合作 → 签协议 → 三个月定稿 → 立项申报 → 选角排练 → 首演</b>。前三步由工作室主导，后三步由双方一起推。</p>
+    <p>有两件事得赶在最前面。<b style="color:var(--ink)">第一，主创团队要尽快定下来</b>——导演、指挥、舞美各是谁，这些人不定，后面所有事都推不动。<b style="color:var(--ink)">第二，能参演的学生，声音和形象条件要尽快过一遍。</b>声部、音色、形象气质直接决定怎么写曲子、怎么塑造人物；人具体了，音乐和剧本才算真正定稿，不然都是纸上谈兵。</p>
+    <p>所以第一件事通常是一次试唱：推荐合适的老师与团队成员，安排一批学生唱一遍、看一看，我们当场记。</p>
+    <p>诸位若对其中一部有合作意向，剧目详情页里能看到全部分场、节选与 demo；具体档期、班底、分成方式，坐下来谈。</p>
+    <p style="color:var(--muted);font-size:15px;margin-top:26px">—— BPS 剧目工作室 · 昆明</p>
   </div>
 </section>
 
@@ -1302,9 +1328,9 @@ main{position:relative;z-index:1}
 
   /* ── 导航滚动高亮 ── */
   var links = document.querySelectorAll(".nav a");
-  var navSecs = ["preface","team","studio","trio","nation","open","matrix","show-1","show-2","show-3","apply","paths","support"]
+  var navSecs = ["studio","nation","trio","show-1","show-2","show-3","preface","team","open","matrix","apply","paths","support"]
     .map(function(id){return document.getElementById(id)}).filter(Boolean);
-  var navAlias={"show-1":"trio","show-2":"trio","show-3":"trio","studio":"team"};
+  var navAlias={"show-1":"trio","show-2":"trio","show-3":"trio","preface":"trio"};
   function markNav(){
     var line=(window.scrollY||0)+window.innerHeight*0.34, cur=null;
     navSecs.forEach(function(s){ if(s.offsetTop<=line) cur=s.id; });
