@@ -81,7 +81,7 @@ main{position:relative;z-index:1}
 .hero-stats b{font-family:var(--serif);font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1;color:#FFF6E6;letter-spacing:.01em}
 .hero-stats span{font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:rgba(247,238,226,.72)}
 .hero-cta{margin-top:42px;display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:inkIn 1.3s var(--ease) 1.2s forwards}
-.hero-cta a{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:13.5px;letter-spacing:.12em;padding:14px 30px;border:1px solid var(--gold);color:var(--gold-lit);transition:all .35s var(--ease)}
+.hero-cta a{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:13.5px;letter-spacing:.12em;padding:14px 30px;border:1px solid rgba(226,206,176,.6);color:#F4EADA;text-decoration:none;transition:all .35s var(--ease)}
 .hero-cta a.solid{background:var(--paper);border-color:var(--paper);color:#8E1A1E}
 .hero-cta a.solid:hover{background:#fff;border-color:#fff}
 .hero-cta a:hover{transform:translateY(-2px);border-color:var(--gold-lit)}
@@ -362,6 +362,15 @@ main{position:relative;z-index:1}
 .map-frame{position:relative;background:linear-gradient(158deg,#FDFAF5 0%,#F3EADC 52%,#EEE2D1 100%);border:1px solid var(--line);padding:22px 22px 8px;box-shadow:0 22px 48px -34px rgba(94,30,24,.5)}
 .map-frame::before{content:"";position:absolute;inset:7px;border:1px solid rgba(184,155,104,.28);pointer-events:none}
 .cnmap{width:100%;height:auto;display:block;position:relative}
+.yn{scroll-margin-top:88px;background:var(--paper)}
+.yn-head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding-block:30px 0;padding-inline:max(5vw,calc((100vw - 1180px)/2))}
+.yn-tag{font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;color:var(--stage);border:1px solid rgba(142,49,52,.32);padding:7px 15px;border-radius:999px}
+.yn-close{font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:var(--faint);background:none;border:0;border-bottom:1px solid rgba(108,96,87,.35);padding:0 0 4px;cursor:pointer;transition:color .3s,border-color .3s}
+.yn-close:hover{color:var(--stage);border-color:var(--stage)}
+.yn-foot{display:flex;justify-content:flex-end;padding-block:10px 64px;padding-inline:max(5vw,calc((100vw - 1180px)/2))}
+.yn.is-open{animation:ynIn .55s var(--ease) both}
+@keyframes ynIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.st-link{color:var(--stage);text-decoration:none;border-bottom:1px solid rgba(142,49,52,.35)}
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:88px}
 #apply>p.rv,#support>p.rv{color:rgba(247,243,237,.9)!important}
@@ -552,7 +561,6 @@ section[id]{scroll-margin-top:88px}
   <div class="nav">
     <a href="#studio">工作室</a>
     <a href="#nation">布局</a>
-    <a href="#trio">云南篇</a>
     <a href="#team">主创</a>
     <a href="#open">开放</a>
     <a href="#matrix">对照</a>
@@ -588,7 +596,7 @@ section[id]{scroll-margin-top:88px}
     </div>
     <div class="hero-cta">
       <a class="solid" href="#nation">看全国布局</a>
-      <a href="#trio">进入云南篇</a>
+      <a href="#yn" id="ctaYN">看云南三部剧</a>
     </div>
   </div>
 </section>
@@ -639,7 +647,7 @@ section[id]{scroll-margin-top:88px}
           <li>山河摆渡人</li>
           <li>闻一多先生</li>
         </ul>
-        <p class="st-note">查尼皮 · 皎平渡 · 至公堂<br>三个云南坐标，一部云南红色三部曲。</p>
+        <p class="st-note">查尼皮 · 皎平渡 · 至公堂<br>三个云南坐标，三部原创歌剧。<br><a href="#yn" class="st-link" id="stYN">点开地图上的云南，展开全部内容 →</a></p>
       </div>
       <div class="station">
         <div class="st-top"><span class="st-idx">02</span><span class="st-name">已选题储备</span><span class="st-badge">待授权</span></div>
@@ -661,7 +669,12 @@ section[id]{scroll-margin-top:88px}
   </div>
 </section>
 
-<!-- ===== 云南篇 · 三部剧 ===== -->
+<!-- ===== 云南省 · 展开区（默认收起，点地图云南展开） ===== -->
+<div id="yn" class="yn" hidden>
+  <div class="yn-head">
+    <div class="yn-tag">云南省 · 已落地三部原创歌剧</div>
+    <button class="yn-close" type="button" id="ynClose" aria-label="收起云南内容">收起，回到地图 ↑</button>
+  </div>
 
 <section class="section" id="trio">
   <div class="sec-kicker">云南篇 · 三部原创歌剧</div>
@@ -1046,6 +1059,11 @@ section[id]{scroll-margin-top:88px}
   </div>
 </section>
 
+  <div class="yn-foot">
+    <button class="yn-close" type="button" id="ynClose2">收起，回到地图 ↑</button>
+  </div>
+</div>
+
 <!-- ===== 主创 ===== -->
 
 <section class="creative-team" id="team">
@@ -1328,9 +1346,9 @@ section[id]{scroll-margin-top:88px}
 
   /* ── 导航滚动高亮 ── */
   var links = document.querySelectorAll(".nav a");
-  var navSecs = ["studio","nation","trio","show-1","show-2","show-3","preface","team","open","matrix","apply","paths","support"]
+  var navSecs = ["studio","nation","team","open","matrix","apply","paths","support"]
     .map(function(id){return document.getElementById(id)}).filter(Boolean);
-  var navAlias={"show-1":"trio","show-2":"trio","show-3":"trio","preface":"trio"};
+  var navAlias={};
   function markNav(){
     var line=(window.scrollY||0)+window.innerHeight*0.34, cur=null;
     navSecs.forEach(function(s){ if(s.offsetTop<=line) cur=s.id; });
@@ -1781,12 +1799,40 @@ section[id]{scroll-margin-top:88px}
       });
     } else if(n.indexOf("云南") === 0){
       p.setAttribute("title", "云南省 · 已落地三部原创歌剧");
-      p.addEventListener("click", function(){
-        var el = document.getElementById("trio");
-        if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
-      });
+      p.addEventListener("click", function(){ window.__openYN && window.__openYN(); });
     }
   });
+})();
+
+/* —— 云南省展开区 —— */
+(function(){
+  var yn = document.getElementById("yn");
+  if(!yn) return;
+  function reveal(){
+    yn.hidden = false;
+    yn.classList.remove("is-open");
+    Array.prototype.forEach.call(yn.querySelectorAll(".rv"), function(e){ e.classList.add("on"); });
+    void yn.offsetWidth;
+    yn.classList.add("is-open");
+  }
+  window.__openYN = function(){
+    reveal();
+    requestAnimationFrame(function(){ yn.scrollIntoView({behavior:"smooth", block:"start"}); });
+  };
+  function closeYN(){
+    yn.hidden = true;
+    var n = document.getElementById("nation");
+    if(n) n.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  ["ctaYN","stYN"].forEach(function(id){
+    var a = document.getElementById(id);
+    if(a) a.addEventListener("click", function(e){ e.preventDefault(); window.__openYN(); });
+  });
+  ["ynClose","ynClose2"].forEach(function(id){
+    var b = document.getElementById(id);
+    if(b) b.addEventListener("click", closeYN);
+  });
+  if(/^#(trio|show-[123]|preface)$/.test(location.hash)) window.__openYN();
 })();
 </script>
 
