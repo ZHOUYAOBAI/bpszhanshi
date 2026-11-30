@@ -16,13 +16,13 @@
   --ink:#241F1B; --muted:#51483F; --faint:#6C6057;
   --line:rgba(38,34,30,.13); --line-light:rgba(247,243,237,.15);
   --surface:#FFFFFF; --surface-2:#F1E8DC;
-  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC","STSong",SimSun,serif;
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","HarmonyOS Sans SC","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",SimSun,serif;
+  --sans:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.95;letter-spacing:.01em;
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.9;letter-spacing:.01em;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:hidden}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:700;text-wrap:balance}
 p{text-wrap:pretty}
@@ -38,7 +38,7 @@ main{position:relative;z-index:1}
 #progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--velvet),var(--gold-lit))}
 
 /* ── 顶栏 ─────────────────────────────── */
-.topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;-webkit-font-smoothing:subpixel-antialiased;padding:20px max(5vw,calc((100vw - 1180px)/2));
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;-webkit-font-smoothing:subpixel-antialiased;padding:20px max(5vw,calc((100vw - 1280px)/2));
   background:linear-gradient(180deg,rgba(90,24,23,.88),rgba(90,24,23,.35) 80%,transparent);backdrop-filter:blur(8px);transition:background .4s ease}
 .topbar.solid{background:rgba(247,243,237,.92);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;color:var(--paper)}
@@ -59,7 +59,7 @@ main{position:relative;z-index:1}
 .nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
 
 /* ── Hero ─────────────────────────────── */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:130px max(5vw,calc((100vw - 1180px)/2)) 90px;overflow:hidden;background:var(--stage)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:130px max(5vw,calc((100vw - 1280px)/2)) 90px;overflow:hidden;background:var(--stage)}
 .hero-bg{position:absolute;inset:0;background:linear-gradient(155deg,#A03C3C 0%,#8C3437 46%,#712527 100%)}
 .hero-bg::before{content:"";position:absolute;inset:0;
   background:radial-gradient(ellipse at 76% 24%,rgba(226,140,132,.16),transparent 54%),
@@ -67,13 +67,13 @@ main{position:relative;z-index:1}
 .hero-grid{position:absolute;inset:0;opacity:.4;
   background-image:linear-gradient(rgba(217,190,138,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(217,190,138,.05) 1px,transparent 1px);
   background-size:84px 84px}
-.hero-emblems{position:absolute;right:max(5vw,calc((100vw - 1180px)/2));top:50%;transform:translateY(-50%);display:flex;gap:38px;opacity:.14;pointer-events:none}
+.hero-emblems{position:absolute;right:max(5vw,calc((100vw - 1280px)/2));top:50%;transform:translateY(-50%);display:flex;gap:38px;opacity:.14;pointer-events:none}
 .hero-emblems img{width:72px;height:72px}
 .hero-inner{position:relative;z-index:2;max-width:1120px}
 .hero-kicker{font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.34em;color:var(--gold-lit);margin-bottom:28px;opacity:0;animation:inkIn 1.2s var(--ease) .2s forwards}
-.hero-title{font-size:clamp(42px,7.5vw,104px);font-weight:700;line-height:1.08;letter-spacing:-.012em;color:var(--paper);opacity:0;filter:blur(8px);animation:inkIn 1.6s var(--ease) .45s forwards}
+.hero-title{font-size:clamp(44px,7.7vw,118px);font-weight:900;line-height:1.06;letter-spacing:.005em;color:var(--paper);opacity:0;filter:blur(8px);animation:inkIn 1.6s var(--ease) .45s forwards}
 .hero-title .yr{color:var(--gold-lit)}
-.hero-sub{font-size:clamp(15.5px,1.55vw,19px);color:rgba(247,243,237,.93);margin-top:28px;max-width:58ch;line-height:2.02;letter-spacing:.02em;opacity:0;animation:inkIn 1.3s var(--ease) .8s forwards}
+.hero-sub{font-size:clamp(16px,1.5vw,19.5px);color:rgba(247,243,237,.93);margin-top:28px;max-width:40em;line-height:1.9;letter-spacing:.015em;opacity:0;animation:inkIn 1.3s var(--ease) .8s forwards}
 .hero-meta{display:flex;flex-wrap:wrap;gap:14px 38px;margin-top:34px;font-family:var(--sans);font-size:13px;letter-spacing:.03em;color:rgba(247,243,237,.82);opacity:0;animation:inkIn 1.3s var(--ease) 1.15s forwards}
 .hero-meta b{color:var(--paper);font-weight:600;margin-right:.55em;letter-spacing:.1em}
 .hero-meta .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold-lit);margin-right:8px;vertical-align:middle}
@@ -89,7 +89,7 @@ main{position:relative;z-index:1}
 @keyframes inkIn{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 
 /* ── 章节通用 ─────────────────────────── */
-.section{padding:112px max(5vw,calc((100vw - 1180px)/2))}
+.section{padding:112px max(5vw,calc((100vw - 1280px)/2))}
 .theme-stage{background:var(--stage-2);color:var(--paper)}
 .theme-stage .sec-kicker{color:var(--gold-lit)}
 .theme-stage .sec-title{color:var(--paper)}
@@ -99,8 +99,8 @@ main{position:relative;z-index:1}
 .theme-stage .cap,.theme-stage .sec-note,.theme-stage .open-foot{color:rgba(249,242,232,.82)}
 .theme-stage .block-h{color:var(--gold-lit)}
 .theme-stage .tcard-tag,.theme-stage .who-p,.theme-stage .step-p,.theme-stage .vs-list li{color:rgba(249,242,232,.9)}
-.sec-kicker{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.24em;color:var(--velvet);margin-bottom:18px;text-transform:uppercase}
-.sec-title{font-size:clamp(30px,4.4vw,52px);font-weight:700;line-height:1.28;letter-spacing:.02em}
+.sec-kicker{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.26em;color:var(--velvet);margin-bottom:18px;text-transform:uppercase}
+.sec-title{font-size:clamp(30px,4.5vw,58px);font-weight:700;line-height:1.24;letter-spacing:.015em}
 .sec-rule{width:56px;height:2px;background:var(--gold);margin-top:26px}
 .rv{opacity:0;transform:translateY(18px) perspective(900px) rotateY(3deg);transform-origin:left center;transition:opacity .72s var(--ease),transform .72s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
 .rv.on{opacity:1;transform:none}
@@ -151,7 +151,7 @@ main{position:relative;z-index:1}
 .step-p{font-size:14.5px;line-height:1.95;color:var(--muted)}
 .policy{margin-top:64px;padding:30px 34px;border-left:3px solid var(--velvet);background:rgba(156,49,52,.05)}
 .policy p{font-size:16.5px;line-height:2.02;color:var(--ink);max-width:82ch;margin:0}
-.sec-note{margin-top:18px;font-family:var(--sans);font-size:13.5px;letter-spacing:.02em;color:var(--muted);line-height:1.95;max-width:88ch}
+.sec-note{margin-top:18px;font-family:var(--serif);font-size:16.5px;letter-spacing:.015em;color:var(--muted);line-height:1.95;max-width:44em}
 .open-scope{margin-top:34px;padding:26px 30px;border:1px solid rgba(156,49,52,.26);background:rgba(156,49,52,.04);border-left:3px solid var(--velvet)}
 .open-scope .t{font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;color:var(--velvet);margin-bottom:12px}
 .open-scope p{margin:0;font-size:16px;line-height:2;color:var(--ink);max-width:80ch}
@@ -180,8 +180,8 @@ main{position:relative;z-index:1}
 .theme-stage .matrix-wrap{border-color:rgba(255,255,255,.18)}
 
 /* ── 分剧大区块 ───────────────────────── */
-.show-section{padding:104px max(5vw,calc((100vw - 1180px)/2));border-top:1px solid var(--line);position:relative}
-.show-emblem{position:absolute;right:max(5vw,calc((100vw - 1180px)/2));top:80px;width:140px;height:140px;opacity:.07;pointer-events:none}
+.show-section{padding:104px max(5vw,calc((100vw - 1280px)/2));border-top:1px solid var(--line);position:relative}
+.show-emblem{position:absolute;right:max(5vw,calc((100vw - 1280px)/2));top:80px;width:140px;height:140px;opacity:.07;pointer-events:none}
 .show-head{display:flex;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:20px}
 .show-num{font-family:var(--sans);font-size:11.5px;letter-spacing:.26em;color:var(--velvet);padding-top:14px}
 .theme-stage .show-num{color:var(--gold-lit)}
@@ -261,7 +261,7 @@ main{position:relative;z-index:1}
 .c-p{font-size:14.5px;color:var(--muted);line-height:1.8}
 .theme-stage .c-p{color:rgba(247,243,237,.7)}
 
-.creative-team{padding:96px max(5vw,calc((100vw - 1180px)/2));background:var(--stage-2);border-top:1px solid var(--line-light);color:var(--paper)}
+.creative-team{padding:96px max(5vw,calc((100vw - 1280px)/2));background:var(--stage-2);border-top:1px solid var(--line-light);color:var(--paper)}
 .creative-team .sec-kicker{color:var(--gold-lit)}
 .creative-team .sec-title{color:var(--paper)}
 .creative-team>p,.creative-team .block p{color:rgba(247,243,237,.9)}
@@ -277,7 +277,7 @@ main{position:relative;z-index:1}
 .studio-note{margin-top:40px;padding:28px 30px;border:1px solid var(--line-light);background:rgba(247,243,237,.04)}
 .studio-note p{font-size:15.5px;line-height:1.95;color:rgba(249,242,232,.9);max-width:74ch}
 
-.footer{padding:70px max(5vw,calc((100vw - 1180px)/2)) 40px;border-top:1px solid var(--line);background:var(--stage-3);color:var(--paper)}
+.footer{padding:70px max(5vw,calc((100vw - 1280px)/2)) 40px;border-top:1px solid var(--line);background:var(--stage-3);color:var(--paper)}
 .foot-title{font-size:21px;font-weight:700;letter-spacing:.14em}
 .foot-sub{font-family:var(--sans);font-size:12.5px;letter-spacing:.16em;color:var(--gold-lit);margin-top:10px}
 .foot-note{font-family:var(--sans);font-size:12.5px;letter-spacing:.03em;color:rgba(250,244,235,.78);line-height:1.95;margin-top:20px;max-width:104ch}
@@ -366,11 +366,11 @@ main{position:relative;z-index:1}
 .map-frame::before{content:"";position:absolute;inset:7px;border:1px solid rgba(184,155,104,.28);pointer-events:none}
 .cnmap{width:100%;height:auto;display:block;position:relative}
 .yn{scroll-margin-top:106px;background:var(--paper)}
-.yn-head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding-block:30px 0;padding-inline:max(5vw,calc((100vw - 1180px)/2))}
+.yn-head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding-block:30px 0;padding-inline:max(5vw,calc((100vw - 1280px)/2))}
 .yn-tag{font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;color:var(--stage);border:1px solid rgba(142,49,52,.32);padding:7px 15px;border-radius:999px}
 .yn-close{font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:var(--faint);background:none;border:0;border-bottom:1px solid rgba(108,96,87,.35);padding:0 0 4px;cursor:pointer;transition:color .3s,border-color .3s}
 .yn-close:hover{color:var(--stage);border-color:var(--stage)}
-.yn-foot{display:flex;justify-content:flex-end;padding-block:10px 64px;padding-inline:max(5vw,calc((100vw - 1180px)/2))}
+.yn-foot{display:flex;justify-content:flex-end;padding-block:10px 64px;padding-inline:max(5vw,calc((100vw - 1280px)/2))}
 .yn.is-open{animation:ynIn .55s var(--ease) both}
 @keyframes ynIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .st-link{color:var(--stage);text-decoration:none;border-bottom:1px solid rgba(142,49,52,.35)}
@@ -3183,7 +3183,7 @@ section[id]{scroll-margin-top:106px}
 <script>
 /* ===== 试听台：单曲切换 + 双缓冲预取 ===== */
 (function(){
-  var DEMOS = {"px": {"no": "NO.1", "credit": "词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲", "tracks": [{"t": "追光", "f": "独唱 · 序幕", "d": "1′44″", "src": "wenyiduo-site/assets/audio/px-zhuiguang.mp3", "l": "站在广场正中央 这里属我最亮\n红灯一闪一闪 追着我晃\n镜头一抬一抬 我就上场\n朋友圈一发出  全校我就是热门榜\n我妈是老师 好像就属她最忙\n她一张嘴 我就把耳机戴上\n那些话我倒着都会背 比课文还强\n真的真的不想听她再讲\n我都这么大了 我也有我的理想\n我回回考第一 你还要我怎样\n我要让所有人都看见我\n我才不是你说的那样"}, {"t": "凝聚", "f": "领唱与合唱 · 第一幕", "d": "2′55″", "src": "wenyiduo-site/assets/audio/px-ningju.mp3", "l": "〔吴澄〕\n三年了 从一个念头 熬到今天\n这一屋人 坐成一个圈 这里每一块地 都要有人下田\n八个人里 四个连自己的名字都写不全\n八个人里 四个连自己的名字都写不全\n〔王德三〕\n大纲三条 我一条一条算头一条 粮从地主手里拿回来 最难\n第二条 水渠一动要不得的 得先看天\n第三条 办学最便宜 也最慢 慢也得办\n〔张经辰〕\n苗话我说一遍 彝话我说一遍\n\"无产者\"三个字 我卡了半天\n寨子里没这个词 说了也白说\n我换成 谁没有地 谁就该分田\n一屋人点头 我才接着往下念\n〔李开文〕\n我不懂什么大道理 也认不得几个字\n我们寨子办事 就一条 先烧一锅水\n水开了 人就来了 一圈坐满\n译不过去 先不译 等说得通再谈\n坐满了 话才好说全\n〔吴澄〕\n本子我举起来 你们都看一遍\n从今天起 我们不是几个上门的人\n是一省 一省的事 一省人来担\n我的名字写在第一行\n不是我最厉害 是每一行 我都要写满\n底下有人小声说 女子当家\n我没回头 把册子第一页 念了一遍\n让每一个不识字的 也听见\n这屋里四个不识字 一个一个念完\n〔众人〕\n来 来 来 都靠前\n一盏马灯 照满一屋脸\n话没说完 不散天亮了 也不散\n来 来 手举高\n举过这盏灯\n刚才说不懂的那个 先举到眉前\n照着这里每一块田\n照着每一张要读书的脸\n一省的事 一屋人来担"}, {"t": "血绢誓", "f": "二重唱 · 第二幕", "d": "2′32″", "src": "wenyiduo-site/assets/audio/px-xuejuan.mp3", "l": "〔吴澄〕\n绢上的丝是我的发\n裹着我的血和我的牵挂\n如果孩子能长大\n告诉孩子 妈妈没有害怕\n〔李国柱〕\n绢上的血是我的誓言啊\n映着我的心和青春年华\n如果孩子能长大\n告诉孩子 爸妈曾誓死守卫国家\n血绢在\n我也在\n哪怕我们化成灰\n那个娃儿会长大\n她会知道有人为她挡过枪\n会知道这世上有这样的爹娘"}, {"t": "起来，全世界受苦的人", "f": "国际歌合唱段 · 第三幕", "d": "0′59″", "src": "wenyiduo-site/assets/audio/px-guojige.mp3", "l": "〔吴澄〕\n起来 饥寒交迫的奴隶\n起来 全世界受苦的人\n〔李国柱〕\n满腔的热血已经沸腾\n要为真理而斗争\n〔王德三〕\n旧世界打个落花流水\n奴隶们起来 起来\n〔张经辰〕\n不要说我们一无所有\n我们要做天下的主人\n〔合〕\n起来 起来 起来\n这条命 我们自己走出去\n天要亮了\n天就要亮了"}, {"t": "共和国的星辉", "f": "团队新作 demo · 未定稿", "d": "2′56″", "src": "wenyiduo-site/assets/audio/px-xinghui.mp3", "l": ""}, {"t": "灯下的约定", "f": "主题歌 · 2024 时空", "d": "2′02″", "src": "wenyiduo-site/assets/audio/dengxiadeyueding.web.mp3", "l": "马灯的光落在纸页上\n字里行间是今天的分量\n我把希望缝进布衣裳\n等少年们长大，让他们听我讲\n\n这一夜茅屋的星光\n是我们炽热的信仰\n灯照亮的路是我们共同的向往\n直到光明铺满山岗\n直到山巅升起朝阳"}]}, "shanhe": {"no": "NO.2", "credit": "词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲", "tracks": [{"t": "火塘恋", "f": "曲目 01 · 阿木、阿果 二重唱", "d": "3′22″", "src": "wenyiduo-site/assets/audio/huotanglian.web.mp3", "l": "火塘里的火烧得旺，阿妹坐在我身旁。\n不敢看，不敢想，怕看久了心发慌。\n三年了，三年了阿果，\n我心里有一团火，整整烧了三年。\n\n火塘里的火照着脸，阿哥就在我身边。\n不敢听，不敢想，怕听多了睡不着。\n\n阿木哥，我听着呢。"}, {"t": "红军是什么队伍", "f": "曲目 03 · 画外合唱", "d": "0′53″", "src": "wenyiduo-site/assets/audio/sh-hongjun.mp3", "l": ""}, {"t": "等你回来", "f": "曲目 04 · 阿果咏叹调 · 主题歌", "d": "3′28″", "src": "wenyiduo-site/assets/audio/dengnihuilai.web.mp3", "l": "火塘的火还在燃，你握紧我的手腕。\n半块坨坨肉入喉暖，你笑着说这般最是心安。\n阿木哥你可曾知晓，那三日攒盐才换得这一餐。\n你许诺来日岁月安然，便归来与我圆满。\n\n可是我怕你远赴千山，火塘只剩下我的孤单。\n可是我怕岁岁火把绚烂，只剩空灯照尽阑珊。\n可父辈鲜血尚未风干，可穷苦人间仍盼青天。\n阿木哥你放心去闯，我不牵绊也不阻拦。\n我守着村寨守着塘火，守着岁岁期盼。\n\n塘火不熄，念你的心不散，\n三年我等，五年我盼，\n此生只等着你，归来平安。\n火塘长明河山漫漫，我等你，等你归来平安。"}, {"t": "扎西会议", "f": "创作 demo · 第一幕扎西誓师", "d": "3′14″", "src": "wenyiduo-site/assets/audio/sh-zhaxi.mp3", "l": ""}, {"t": "遇敌", "f": "创作 demo · 第二幕", "d": "3′08″", "src": "wenyiduo-site/assets/audio/sh-yudi.mp3", "l": ""}, {"t": "渡江", "f": "第四幕场景配乐 · 无演唱", "d": "2′47″", "src": "wenyiduo-site/assets/audio/dujiang.web.mp3", "l": "纯音乐段落 · 第四幕「破浪渡江」场景配乐，无演唱词。"}, {"t": "渡江（另一版）", "f": "编曲对比用 demo", "d": "2′52″", "src": "wenyiduo-site/assets/audio/sh-dujiang2.mp3", "l": ""}, {"t": "山河之光", "f": "创作 demo", "d": "3′19″", "src": "wenyiduo-site/assets/audio/sh-shanhezhiguang.mp3", "l": ""}, {"t": "山河记得（尾曲）", "f": "尾曲 · 2009 纪念碑", "d": "2′39″", "src": "wenyiduo-site/assets/audio/shanhe-weiqu.web.mp3", "l": "原来胜利从不是热血一腔\n同心才熬过黑暗的漫长\n山河记得那舍身守望\n凛冽寒风也无法阻挡\n\n原来胜利从不是热血一腔\n同心才熬过黑暗的漫长\n山河记得那舍身守望\n凛冽寒风也无法阻挡\n\n山河记得那舍身守望\n凛冽寒风也无法阻挡\n\n山河记得那舍身守望\n凛冽寒风也无法阻挡"}]}, "wenyiduo": {"no": "NO.3", "credit": "词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲", "tracks": [{"t": "远方的国", "f": "第一幕 · 芝加哥归国", "d": "3′28″", "src": "wenyiduo-site/assets/audio/yuanfangdeguo.web.mp3", "l": "隔着大洋与风雪，\n我听见黄河在夜半呜咽。\n风里摇着的是谁家的灯，\n雪里冷着的是哪一年的夜。\n\n家书字字，都是故国的血，\n这支笔，蘸着月光写。\n写到故国的名字，笔尖先裂，\n裂成山河的缺口，也写不歇。\n\n雁过长空，不捎半句别，\n我把这砚台，磨成铁。\n不是不贪这异乡的月，\n是故国的钟，正等我去接。\n\n等我归来——把这一身雪，\n抖成故国家山的页。\n等我归来——把这腔血，\n灌进干涸了百年的江河，永不竭。"}, {"t": "归舟", "f": "第二幕 · 联大九年", "d": "4′12″", "src": "wenyiduo-site/assets/audio/guizhou.web.mp3", "l": "太平洋的浪，涌向东方，\n船头朝东，对着故乡。\n甲板上的风，吹开七年的旧衣裳，\n衣裳里裹着的诗稿，还是热的烫。\n\n七年的雪，压在芝加哥的檐上，\n七夜的海，横在归人的窗旁。\n一箱旧稿压舱底，压不住胸口那团火，\n一纸家书贴胸口，贴不暖鬓角的霜。\n\n别了芝加哥的雪，别了异邦的窗，\n别了图书馆的灯，别了讲台上的堂。\n我回来了——带着一肚子诗与伤，\n带着没写完的稿，带着没烧尽的烛光。\n\n诗稿不是行李，是火种，笔杆不是行装，是刀枪，\n从今往后，不问归期，只问脚下——哪一寸土，还肯认我这个儿郎。\n\n船近了，岸近了，心却悬在桅杆上，\n帆鼓得像一面旗，旗上写满七年的盼望。\n我怕——怕的是故乡变了模样，\n更怕——怕的是我回来了，还是只会写文章。\n\n太平洋的浪，涌向东方，\n船头朝东，对着故乡。\n浪头高，高不过归心一行，\n船靠岸，故乡的土，先落在我手上。\n\n七年的浪，一船的诗，都交给这一捧土来扛。\n故乡的土，攥在手心，攥成一捧滚烫，\n贴身收着，就当它是照路的灯，一路都亮。\n若有人问我，七年换回什么行囊\n一捧热土，一盏烛光，一条向东的路，还长。"}, {"t": "薪火", "f": "尾声 · 红烛不灭", "d": "2′05″", "src": "wenyiduo-site/assets/audio/xinhuo.web.mp3", "l": "接过你的笔，接过你的光，\n红烛的灰，落在我们手掌。\n\n你燃过的那一夜，天亮在何方，\n我们接着烧，烧到山河更亮堂。\n\n我们接着烧，烧到山河更亮堂！\n我们接着烧，烧到山河更亮堂！"}]}};
+  var DEMOS = {"px": {"no": "NO.1", "credit": "词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲", "tracks": [{"t": "追光", "f": "独唱 · 序幕", "d": "1′44″", "src": "wenyiduo-site/assets/audio/px-zhuiguang.mp3", "l": "站在广场正中央 这里属我最亮\n红灯一闪一闪 追着我晃\n镜头一抬一抬 我就上场\n朋友圈一发出  全校我就是热门榜\n我妈是老师 好像就属她最忙\n她一张嘴 我就把耳机戴上\n那些话我倒着都会背 比课文还强\n真的真的不想听她再讲\n我都这么大了 我也有我的理想\n我回回考第一 你还要我怎样\n我要让所有人都看见我\n我才不是你说的那样"}, {"t": "凝聚", "f": "领唱与合唱 · 第一幕", "d": "2′55″", "src": "wenyiduo-site/assets/audio/px-ningju.mp3", "l": "〔吴澄〕\n三年了 从一个念头 熬到今天\n这一屋人 坐成一个圈 这里每一块地 都要有人下田\n八个人里 四个连自己的名字都写不全\n八个人里 四个连自己的名字都写不全\n〔王德三〕\n大纲三条 我一条一条算头一条 粮从地主手里拿回来 最难\n第二条 水渠一动要不得的 得先看天\n第三条 办学最便宜 也最慢 慢也得办\n〔张经辰〕\n苗话我说一遍 彝话我说一遍\n\"无产者\"三个字 我卡了半天\n寨子里没这个词 说了也白说\n我换成 谁没有地 谁就该分田\n一屋人点头 我才接着往下念\n〔李开文〕\n我不懂什么大道理 也认不得几个字\n我们寨子办事 就一条 先烧一锅水\n水开了 人就来了 一圈坐满\n译不过去 先不译 等说得通再谈\n坐满了 话才好说全\n〔吴澄〕\n本子我举起来 你们都看一遍\n从今天起 我们不是几个上门的人\n是一省 一省的事 一省人来担\n我的名字写在第一行\n不是我最厉害 是每一行 我都要写满\n底下有人小声说 女子当家\n我没回头 把册子第一页 念了一遍\n让每一个不识字的 也听见\n这屋里四个不识字 一个一个念完\n〔众人〕\n来 来 来 都靠前\n一盏马灯 照满一屋脸\n话没说完 不散天亮了 也不散\n来 来 手举高\n举过这盏灯\n刚才说不懂的那个 先举到眉前\n照着这里每一块田\n照着每一张要读书的脸\n一省的事 一屋人来担"}, {"t": "血绢誓", "f": "二重唱 · 第二幕", "d": "2′32″", "src": "wenyiduo-site/assets/audio/px-xuejuan.mp3", "l": "〔吴澄〕\n绢上的丝是我的发\n裹着我的血和我的牵挂\n如果孩子能长大\n告诉孩子 妈妈没有害怕\n〔李国柱〕\n绢上的血是我的誓言啊\n映着我的心和青春年华\n如果孩子能长大\n告诉孩子 爸妈曾誓死守卫国家\n血绢在\n我也在\n哪怕我们化成灰\n那个娃儿会长大\n她会知道有人为她挡过枪\n会知道这世上有这样的爹娘"}, {"t": "起来，全世界受苦的人", "f": "国际歌合唱段 · 第三幕", "d": "0′59″", "src": "wenyiduo-site/assets/audio/px-guojige.mp3", "l": "〔吴澄〕\n起来 饥寒交迫的奴隶\n起来 全世界受苦的人\n〔李国柱〕\n满腔的热血已经沸腾\n要为真理而斗争\n〔王德三〕\n旧世界打个落花流水\n奴隶们起来 起来\n〔张经辰〕\n不要说我们一无所有\n我们要做天下的主人\n〔合〕\n起来 起来 起来\n这条命 我们自己走出去\n天要亮了\n天就要亮了"}, {"t": "共和国的星辉", "f": "团队新作 demo · 未定稿", "d": "2′56″", "src": "wenyiduo-site/assets/audio/px-xinghui.mp3", "l": "那年的天 一整年没亮\n他们的名字 写在没人看见的地方\n两颗星绣好了 第三颗空在布上\n他们走的那天 地上结着霜\n\n今天的孩子 一排排走过展柜旁\n有个小女孩 停下来 眼睛里有光\n她问 那颗没绣的星 是不是飞到天上\n她站了很久 影子比她还长\n\n那颗星空了那么久 今天亮了\n举它的人 名字刻在墙上\n他们留下的光 照到更远的地方\n轮到我们 把它接着点亮\n\n那颗星空了那么久 今天亮了\n举它的人 名字刻在墙上\n他们留下的光 照到更远的地方\n轮到我们 把它接着点亮\n\n布上那颗星 今天已经在世界上飘扬\n每个人的名字都会记在共和国的墙上\n我们后辈儿孙永远不会忘记\n不会忘记那些为和平而牺牲的巾帼儿郎\n"}, {"t": "灯下的约定", "f": "主题歌 · 2024 时空", "d": "2′02″", "src": "wenyiduo-site/assets/audio/dengxiadeyueding.web.mp3", "l": "马灯的光落在纸页上\n字里行间是今天的分量\n我把希望缝进布衣裳\n等少年们长大，让他们听我讲\n\n这一夜茅屋的星光\n是我们炽热的信仰\n灯照亮的路是我们共同的向往\n直到光明铺满山岗\n直到山巅升起朝阳"}]}, "shanhe": {"no": "NO.2", "credit": "词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲", "tracks": [{"t": "火塘恋", "f": "曲目 01 · 阿木、阿果 二重唱", "d": "3′22″", "src": "wenyiduo-site/assets/audio/huotanglian.web.mp3", "l": "火塘里的火烧得旺，阿妹坐在我身旁。\n不敢看，不敢想，怕看久了心发慌。\n三年了，三年了阿果，\n我心里有一团火，整整烧了三年。\n\n火塘里的火照着脸，阿哥就在我身边。\n不敢听，不敢想，怕听多了睡不着。\n\n阿木哥，我听着呢。"}, {"t": "红军是什么队伍", "f": "曲目 03 · 画外合唱", "d": "0′53″", "src": "wenyiduo-site/assets/audio/sh-hongjun.mp3", "l": ""}, {"t": "等你回来", "f": "曲目 04 · 阿果咏叹调 · 主题歌", "d": "3′28″", "src": "wenyiduo-site/assets/audio/dengnihuilai.web.mp3", "l": "火塘的火还在燃，你握紧我的手腕。\n半块坨坨肉入喉暖，你笑着说这般最是心安。\n阿木哥你可曾知晓，那三日攒盐才换得这一餐。\n你许诺来日岁月安然，便归来与我圆满。\n\n可是我怕你远赴千山，火塘只剩下我的孤单。\n可是我怕岁岁火把绚烂，只剩空灯照尽阑珊。\n可父辈鲜血尚未风干，可穷苦人间仍盼青天。\n阿木哥你放心去闯，我不牵绊也不阻拦。\n我守着村寨守着塘火，守着岁岁期盼。\n\n塘火不熄，念你的心不散，\n三年我等，五年我盼，\n此生只等着你，归来平安。\n火塘长明河山漫漫，我等你，等你归来平安。"}, {"t": "扎西会议", "f": "创作 demo · 第一幕扎西誓师", "d": "3′14″", "src": "wenyiduo-site/assets/audio/sh-zhaxi.mp3", "l": ""}, {"t": "遇敌", "f": "创作 demo · 第二幕", "d": "3′08″", "src": "wenyiduo-site/assets/audio/sh-yudi.mp3", "l": ""}, {"t": "渡江", "f": "第四幕场景配乐 · 无演唱", "d": "2′47″", "src": "wenyiduo-site/assets/audio/dujiang.web.mp3", "l": "纯音乐段落 · 第四幕「破浪渡江」场景配乐，无演唱词。"}, {"t": "渡江（另一版）", "f": "编曲对比用 demo", "d": "2′52″", "src": "wenyiduo-site/assets/audio/sh-dujiang2.mp3", "l": ""}, {"t": "山河之光", "f": "创作 demo", "d": "3′19″", "src": "wenyiduo-site/assets/audio/sh-shanhezhiguang.mp3", "l": ""}, {"t": "山河记得（尾曲）", "f": "尾曲 · 2009 纪念碑", "d": "2′39″", "src": "wenyiduo-site/assets/audio/shanhe-weiqu.web.mp3", "l": "原来胜利从不是热血一腔\n同心才熬过黑暗的漫长\n山河记得那舍身守望\n凛冽寒风也无法阻挡\n\n原来胜利从不是热血一腔\n同心才熬过黑暗的漫长\n山河记得那舍身守望\n凛冽寒风也无法阻挡\n\n山河记得那舍身守望\n凛冽寒风也无法阻挡\n\n山河记得那舍身守望\n凛冽寒风也无法阻挡"}]}, "wenyiduo": {"no": "NO.3", "credit": "词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲", "tracks": [{"t": "远方的国", "f": "第一幕 · 芝加哥归国", "d": "3′28″", "src": "wenyiduo-site/assets/audio/yuanfangdeguo.web.mp3", "l": "隔着大洋与风雪，\n我听见黄河在夜半呜咽。\n风里摇着的是谁家的灯，\n雪里冷着的是哪一年的夜。\n\n家书字字，都是故国的血，\n这支笔，蘸着月光写。\n写到故国的名字，笔尖先裂，\n裂成山河的缺口，也写不歇。\n\n雁过长空，不捎半句别，\n我把这砚台，磨成铁。\n不是不贪这异乡的月，\n是故国的钟，正等我去接。\n\n等我归来——把这一身雪，\n抖成故国家山的页。\n等我归来——把这腔血，\n灌进干涸了百年的江河，永不竭。"}, {"t": "归舟", "f": "第二幕 · 联大九年", "d": "4′12″", "src": "wenyiduo-site/assets/audio/guizhou.web.mp3", "l": "太平洋的浪，涌向东方，\n船头朝东，对着故乡。\n甲板上的风，吹开七年的旧衣裳，\n衣裳里裹着的诗稿，还是热的烫。\n\n七年的雪，压在芝加哥的檐上，\n七夜的海，横在归人的窗旁。\n一箱旧稿压舱底，压不住胸口那团火，\n一纸家书贴胸口，贴不暖鬓角的霜。\n\n别了芝加哥的雪，别了异邦的窗，\n别了图书馆的灯，别了讲台上的堂。\n我回来了——带着一肚子诗与伤，\n带着没写完的稿，带着没烧尽的烛光。\n\n诗稿不是行李，是火种，笔杆不是行装，是刀枪，\n从今往后，不问归期，只问脚下——哪一寸土，还肯认我这个儿郎。\n\n船近了，岸近了，心却悬在桅杆上，\n帆鼓得像一面旗，旗上写满七年的盼望。\n我怕——怕的是故乡变了模样，\n更怕——怕的是我回来了，还是只会写文章。\n\n太平洋的浪，涌向东方，\n船头朝东，对着故乡。\n浪头高，高不过归心一行，\n船靠岸，故乡的土，先落在我手上。\n\n七年的浪，一船的诗，都交给这一捧土来扛。\n故乡的土，攥在手心，攥成一捧滚烫，\n贴身收着，就当它是照路的灯，一路都亮。\n若有人问我，七年换回什么行囊\n一捧热土，一盏烛光，一条向东的路，还长。"}, {"t": "薪火", "f": "尾声 · 红烛不灭", "d": "2′05″", "src": "wenyiduo-site/assets/audio/xinhuo.web.mp3", "l": "接过你的笔，接过你的光，\n红烛的灰，落在我们手掌。\n\n你燃过的那一夜，天亮在何方，\n我们接着烧，烧到山河更亮堂。\n\n我们接着烧，烧到山河更亮堂！\n我们接着烧，烧到山河更亮堂！"}]}};
 
   var CREDIT = "词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲";
   var ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg>';
@@ -3220,6 +3220,29 @@ section[id]{scroll-margin-top:106px}
     for(var i=0;i<PLAYERS.length;i++){ if(PLAYERS[i]!==self) PLAYERS[i].stop(); }
   }
 
+  /* 媒体会话：把正在播的曲目上报到锁屏 / 通知栏 / 耳机按键 */
+  var activePlayer=null;
+  function syncSession(playing){
+    if(!("mediaSession" in navigator)) return;
+    try{
+      if(activePlayer){
+        var m=activePlayer.meta();
+        navigator.mediaSession.metadata = new MediaMetadata({title:m.title||"—", artist:m.artist||"", album:m.album||""});
+      }
+      navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+    }catch(e){}
+  }
+  try{ if(navigator.audioSession){ navigator.audioSession.type="playback"; } }catch(e){}
+  if("mediaSession" in navigator){
+    var _ms=navigator.mediaSession;
+    _ms.setActionHandler("play", function(){ if(activePlayer) activePlayer.play(); });
+    _ms.setActionHandler("pause", function(){ if(activePlayer) activePlayer.pause(); });
+    _ms.setActionHandler("previoustrack", function(){ if(activePlayer) activePlayer.prev(); });
+    _ms.setActionHandler("nexttrack", function(){ if(activePlayer) activePlayer.next(); });
+    _ms.setActionHandler("seekbackward", function(){ if(activePlayer&&activePlayer.audio) activePlayer.audio.currentTime=Math.max(0,activePlayer.audio.currentTime-10); });
+    _ms.setActionHandler("seekforward", function(){ if(activePlayer&&activePlayer.audio) activePlayer.audio.currentTime=Math.min(activePlayer.audio.duration||0,activePlayer.audio.currentTime+10); });
+  }
+
   function init(root, data){
     var tracks=data.tracks, n=tracks.length;
     var cur=-1, want=false, usingCdn=false, triedLocal=false;
@@ -3227,14 +3250,18 @@ section[id]{scroll-margin-top:106px}
     var MAXC = (window.matchMedia && window.matchMedia("(max-width:960px)").matches) ? 3 : 6;
     var userPaused=false, retryAt=0;
     var audio=new Audio(); audio.preload="metadata"; audio.setAttribute("playsinline",""); audio.setAttribute("x5-playsinline","");
-    var api={ stop:function(){
-      want=false;
-      try{ if(!audio.paused) audio.pause(); }catch(e){}
-      showLoading(false); markPlay(false);
-    }};
+    var api={
+      audio:audio,
+      stop:function(){ want=false; try{ if(!audio.paused) audio.pause(); }catch(e){} showLoading(false); markPlay(false); if(activePlayer===api) syncSession(false); },
+      play:function(){ if(cur<0){ select(0,true); } else playNow(); },
+      pause:function(){ if(cur>=0){ want=false; userPaused=true; audio.pause(); } },
+      prev:function(){ if(cur>0) select(cur-1,true); },
+      next:function(){ if(cur<n-1) select(cur+1,true); },
+      meta:function(){ var t=tracks[cur]||{}; return {title:t.t||"—", artist:data.credit||"", album:"BPS 剧目工作室", f:t.f||""}; }
+    };
     PLAYERS.push(api);
     // 双保险：任何原因让这一路开声（含系统媒体键、自动续播），都先压掉其他两路
-    audio.addEventListener("play", function(){ stopAllExcept(api); });
+    audio.addEventListener("play", function(){ stopAllExcept(api); activePlayer=api; syncSession(true); });
 
     var head=document.createElement("div"); head.className="demo-head";
     head.innerHTML='<div class="label">试听</div><div class="cnt">'+n+' 段 demo 片段</div><div class="hint">点击曲目即播 · 均为片段，完整音乐签约后制作</div>';
@@ -3284,6 +3311,7 @@ section[id]{scroll-margin-top:106px}
       lyr.classList.remove("cut");
       requestAnimationFrame(function(){ if(lyr.scrollHeight>lyr.clientHeight+6) lyr.classList.add("cut"); });
       items.forEach(function(b,i){ b.classList.toggle("on", i===cur); b.setAttribute("aria-selected", i===cur?"true":"false"); });
+      if(cur>=0){ activePlayer=activePlayer||api; syncSession(!audio.paused); }
     }
     function render(){
       var d=audio.duration;
@@ -3405,7 +3433,7 @@ section[id]{scroll-margin-top:106px}
     audio.addEventListener("timeupdate", render);
     audio.addEventListener("durationchange", render);
     audio.addEventListener("progress", render);
-    audio.addEventListener("pause", function(){ markPlay(false); });
+    audio.addEventListener("pause", function(){ markPlay(false); if(activePlayer===api) syncSession(false); });
     audio.addEventListener("ended", function(){ if(cur<n-1) select(cur+1, true); else { markPlay(false); want=false; } });
     audio.addEventListener("error", function(){
       if(usingCdn && !triedLocal){ fallback(); return; }
