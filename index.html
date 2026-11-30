@@ -284,7 +284,6 @@ main{position:relative;z-index:1}
 .pl-fb-t{font-size:11.5px;color:var(--faint);letter-spacing:.04em;margin-bottom:7px;line-height:1.6}
 .pl-fb audio{width:100%;height:36px;display:block}
 
-
 /* ── 全国布局 ─────────────────────────── */
 .nation{background:var(--paper-2);border-top:1px solid var(--line)}
 .nation-lead{margin-top:30px;max-width:72ch;font-size:15.5px;line-height:2;color:var(--muted)}
@@ -319,7 +318,71 @@ main{position:relative;z-index:1}
 .st-note{margin-top:14px;font-family:var(--sans);font-size:12.5px;letter-spacing:.08em;color:var(--faint);line-height:1.95}
 .nation-foot{margin-top:26px;font-size:13.5px;line-height:1.95;color:var(--muted);border-left:2px solid var(--gold);padding-left:16px}
 @media(max-width:900px){.nation-grid{grid-template-columns:1fr;gap:38px}}
+
+/* ==== 试听台（多曲目单播放器） ==== */
+.demo{border:1px solid var(--line);background:var(--surface);margin:18px 0}
+.demo-head{display:flex;align-items:baseline;gap:14px;padding:15px 20px;border-bottom:1px solid var(--line)}
+.demo-head .label{font-family:var(--sans);font-size:10.5px;letter-spacing:.26em;color:var(--gold-dim);text-transform:uppercase}
+.demo-head .cnt{font-family:var(--sans);font-size:11.5px;color:var(--faint);letter-spacing:.08em}
+.demo-head .hint{margin-left:auto;font-family:var(--sans);font-size:10.5px;color:var(--faint);letter-spacing:.06em}
+.demo-body{display:grid;grid-template-columns:306px minmax(0,1fr)}
+.demo-list{border-right:1px solid var(--line)}
+.demo-item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:11px 16px;cursor:pointer;font-family:inherit;color:inherit;transition:background .25s var(--ease)}
+.demo-item:last-child{border-bottom:0}
+.demo-item:hover{background:rgba(168,30,34,.05)}
+.demo-item .row1{display:flex;align-items:baseline;gap:9px}
+.demo-item .no{font-family:var(--sans);font-size:10px;letter-spacing:.1em;color:var(--faint);flex:0 0 auto}
+.demo-item .nm{font-size:14.5px;font-weight:600;letter-spacing:.01em}
+.demo-item .fm{display:block;margin-top:2px;padding-left:22px;font-family:var(--sans);font-size:10.5px;color:var(--faint);letter-spacing:.03em}
+.demo-item.on{background:rgba(168,30,34,.09)}
+.demo-item.on .nm{color:var(--velvet)}
+.demo-item.on .no{color:var(--velvet)}
+.demo-item.playing .nm::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--velvet);margin-left:7px;vertical-align:middle;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+.demo-main{padding:16px 20px 18px;min-width:0}
+.demo-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.demo-title b{font-size:19px;font-weight:700;letter-spacing:.02em}
+.demo-title span{font-family:var(--sans);font-size:11px;color:var(--faint);letter-spacing:.1em}
+.demo-title .dur{margin-left:auto;font-family:var(--sans);font-size:11px;color:var(--faint)}
+.demo-credit{font-family:var(--sans);font-size:11px;color:var(--faint);letter-spacing:.04em;margin-top:5px}
+.demo .pl{margin-top:14px}
+.demo-lyric{margin-top:14px;border-top:1px solid var(--line);padding-top:13px;font-size:14px;line-height:2;color:var(--muted);font-style:italic;white-space:pre-wrap;max-height:268px;overflow:auto}
+.demo-lyric .none{color:var(--faint);font-style:normal;font-family:var(--sans);font-size:11.5px;letter-spacing:.06em}
+@media (max-width:860px){
+  .demo-body{grid-template-columns:1fr}
+  .demo-list{border-right:0;border-bottom:1px solid var(--line);max-height:none;display:flex;overflow-x:auto;gap:0}
+  .demo-item{flex:0 0 auto;width:auto;border-bottom:0;border-right:1px solid var(--line);padding:11px 14px;min-width:158px}
+  .demo-item .fm{padding-left:0}
+  .demo-main{padding:14px 15px 16px}
+  .demo-head{padding:13px 15px;flex-wrap:wrap;gap:6px 12px}
+  .demo-head .hint{margin-left:0;flex:1 1 100%}
+  .demo-lyric{max-height:none}
+}
+
+
+/* ==== 试听台 · 红色分区深色皮肤 ==== */
+.theme-stage .demo{background:rgba(0,0,0,.14);border-color:rgba(255,247,237,.22)}
+.theme-stage .demo-head{border-bottom-color:rgba(255,247,237,.18)}
+.theme-stage .demo-head .label{color:var(--gold-lit)}
+.theme-stage .demo-head .cnt,.theme-stage .demo-head .hint{color:rgba(255,248,238,.62)}
+.theme-stage .demo-list{border-right-color:rgba(255,247,237,.16)}
+.theme-stage .demo-item{border-bottom-color:rgba(255,247,237,.14);color:var(--paper)}
+.theme-stage .demo-item:hover{background:rgba(255,255,255,.06)}
+.theme-stage .demo-item .nm{color:rgba(255,252,246,.96)}
+.theme-stage .demo-item .no,.theme-stage .demo-item .fm{color:rgba(255,248,238,.58)}
+.theme-stage .demo-item.on{background:rgba(255,255,255,.12)}
+.theme-stage .demo-item.on .nm,.theme-stage .demo-item.on .no{color:var(--gold-lit)}
+.theme-stage .demo-title b{color:var(--paper)}
+.theme-stage .demo-title span,.theme-stage .demo-credit{color:rgba(255,248,238,.62)}
+.theme-stage .demo-lyric{border-top-color:rgba(255,247,237,.18);color:rgba(255,252,246,.95)}
+.theme-stage .demo-lyric .none{color:rgba(255,248,238,.5)}
+.theme-stage .demo .pl-time{color:rgba(255,248,238,.6)}
+@media (max-width:860px){.theme-stage .demo-list{border-bottom-color:rgba(255,247,237,.18)}.theme-stage .demo-item{border-right-color:rgba(255,247,237,.14)}}
+
 </style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://zhouyaobai.github.io" crossorigin>
 </head>
 <body>
 
@@ -453,7 +516,6 @@ main{position:relative;z-index:1}
   </div>
 </section>
 
-
 <!-- 全国布局 -->
 <section class="section nation" id="nation">
   <div class="sec-kicker">NATIONAL LAYOUT · 全国红色剧种布局</div>
@@ -525,31 +587,7 @@ main{position:relative;z-index:1}
     </div>
   </div>
 
-  <div class="audio-strip rv">
-    <div class="audio-head">
-      <div class="label">试听</div>
-      <div class="song">灯下的约定</div>
-      <div class="credit">词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲</div>
-      <audio preload="none" src="wenyiduo-site/assets/audio/dengxiadeyueding.web.mp3"></audio>
-      <div class="pl">
-        <button class="pl-btn" type="button" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
-        <div class="pl-track" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="pl-buf"></div><div class="pl-fill"></div><div class="pl-knob"></div>
-        </div>
-        <div class="pl-time"><span class="pl-cur">0:00</span> / <span class="pl-dur">--:--</span></div>
-      </div>
-    </div>
-    <div class="audio-lyrics">马灯的光落在纸页上
-字里行间是今天的分量
-我把希望缝进布衣裳
-等少年们长大，让他们听我讲
-
-这一夜茅屋的星光
-是我们炽热的信仰
-灯照亮的路是我们共同的向往
-直到光明铺满山岗
-直到山巅升起朝阳</div>
-  </div>
+  <div class="demo rv" data-demo="px"></div>
 
   <div class="show-photo rv">
     <img src="wenyiduo-site/assets/zhanipi-1928.jpg" alt="查尼皮中共云南一大旧址">
@@ -623,107 +661,11 @@ main{position:relative;z-index:1}
     </div>
   </div>
 
-  <div class="audio-strip rv">
-    <div class="audio-head">
-      <div class="label">试听</div>
-      <div class="song">火塘恋</div>
-      <div class="credit">词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲</div>
-      <audio preload="none" src="wenyiduo-site/assets/audio/huotanglian.web.mp3"></audio>
-      <div class="pl">
-        <button class="pl-btn" type="button" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
-        <div class="pl-track" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="pl-buf"></div><div class="pl-fill"></div><div class="pl-knob"></div>
-        </div>
-        <div class="pl-time"><span class="pl-cur">0:00</span> / <span class="pl-dur">--:--</span></div>
-      </div>
-    </div>
-    <div class="audio-lyrics">火塘里的火烧得旺，阿妹坐在我身旁。
-不敢看，不敢想，怕看久了心发慌。
-三年了，三年了阿果，
-我心里有一团火，整整烧了三年。
+  <div class="demo rv" data-demo="shanhe"></div>
+  
+  
 
-火塘里的火照着脸，阿哥就在我身边。
-不敢听，不敢想，怕听多了睡不着。
-
-阿木哥，我听着呢。</div>
-  </div>
-  <div class="audio-strip rv">
-    <div class="audio-head">
-      <div class="label">试听</div>
-      <div class="song">等你回来</div>
-      <div class="credit">词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲</div>
-      <audio preload="none" src="wenyiduo-site/assets/audio/dengnihuilai.web.mp3"></audio>
-      <div class="pl">
-        <button class="pl-btn" type="button" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
-        <div class="pl-track" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="pl-buf"></div><div class="pl-fill"></div><div class="pl-knob"></div>
-        </div>
-        <div class="pl-time"><span class="pl-cur">0:00</span> / <span class="pl-dur">--:--</span></div>
-      </div>
-    </div>
-    <div class="audio-lyrics">火塘的火还在燃，你握紧我的手腕。
-半块坨坨肉入喉暖，你笑着说这般最是心安。
-阿木哥你可曾知晓，那三日攒盐才换得这一餐。
-你许诺来日岁月安然，便归来与我圆满。
-
-可是我怕你远赴千山，火塘只剩下我的孤单。
-可是我怕岁岁火把绚烂，只剩空灯照尽阑珊。
-可父辈鲜血尚未风干，可穷苦人间仍盼青天。
-阿木哥你放心去闯，我不牵绊也不阻拦。
-我守着村寨守着塘火，守着岁岁期盼。
-
-塘火不熄，念你的心不散，
-三年我等，五年我盼，
-此生只等着你，归来平安。
-火塘长明河山漫漫，我等你，等你归来平安。</div>
-  </div>
-  <div class="audio-strip rv">
-    <div class="audio-head">
-      <div class="label">试听</div>
-      <div class="song">渡江</div>
-      <div class="credit">曲：彭侠颖 白耀洲 · 纯音乐段落</div>
-      <audio preload="none" src="wenyiduo-site/assets/audio/dujiang.web.mp3"></audio>
-      <div class="pl">
-        <button class="pl-btn" type="button" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
-        <div class="pl-track" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="pl-buf"></div><div class="pl-fill"></div><div class="pl-knob"></div>
-        </div>
-        <div class="pl-time"><span class="pl-cur">0:00</span> / <span class="pl-dur">--:--</span></div>
-      </div>
-    </div>
-    <div class="audio-lyrics" style="font-style:normal;color:var(--faint);font-family:var(--serif);font-size:13px;letter-spacing:.05em">纯音乐段落 · 第四幕渡江场景配乐 · 无演唱词</div>
-  </div>
-
-  <div class="audio-strip rv">
-    <div class="audio-head">
-      <div class="label">尾曲</div>
-      <div class="song">山河记得</div>
-      <div class="credit">词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲</div>
-      <audio preload="none" src="wenyiduo-site/assets/audio/shanhe-weiqu.web.mp3"></audio>
-      <div class="pl">
-        <button class="pl-btn" type="button" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
-        <div class="pl-track" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="pl-buf"></div><div class="pl-fill"></div><div class="pl-knob"></div>
-        </div>
-        <div class="pl-time"><span class="pl-cur">0:00</span> / <span class="pl-dur">--:--</span></div>
-      </div>
-    </div>
-    <div class="audio-lyrics">原来胜利从不是热血一腔
-同心才熬过黑暗的漫长
-山河记得那舍身守望
-凛冽寒风也无法阻挡
-
-原来胜利从不是热血一腔
-同心才熬过黑暗的漫长
-山河记得那舍身守望
-凛冽寒风也无法阻挡
-
-山河记得那舍身守望
-凛冽寒风也无法阻挡
-
-山河记得那舍身守望
-凛冽寒风也无法阻挡</div>
-  </div>
+  
 
   <div class="show-photo rv">
     <img src="wenyiduo-site/assets/jiaopingdu-1935.jpg" alt="金沙江皎平渡 1935">
@@ -826,113 +768,11 @@ main{position:relative;z-index:1}
     <p><b style="color:var(--ink)">一支红烛，从点燃到燃尽。</b>序幕闻一多在书斋点烛；第一幕《红烛》写芝加哥归国、联大九年；第二幕《死水》写"一二·一"惨案、李公朴 7·11 遇刺；第三幕《燃烧》写 7·15 下午至公堂《最后一次讲演》、傍晚西仓坡殉难；尾声《红烛不灭》把火交到青年手里。</p>
   </div>
 
-  <div class="audio-strip rv">
-    <div class="audio-head">
-      <div class="label">A7 咏叹调</div>
-      <div class="song">远方的国</div>
-      <div class="credit">词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲</div>
-      <audio preload="none" src="wenyiduo-site/assets/audio/yuanfangdeguo.web.mp3"></audio>
-      <div class="pl">
-        <button class="pl-btn" type="button" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
-        <div class="pl-track" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="pl-buf"></div><div class="pl-fill"></div><div class="pl-knob"></div>
-        </div>
-        <div class="pl-time"><span class="pl-cur">0:00</span> / <span class="pl-dur">--:--</span></div>
-      </div>
-    </div>
-    <div class="audio-lyrics">隔着大洋与风雪，
-我听见黄河在夜半呜咽。
-风里摇着的是谁家的灯，
-雪里冷着的是哪一年的夜。
+  <div class="demo rv" data-demo="wenyiduo"></div>
 
-家书字字，都是故国的血，
-这支笔，蘸着月光写。
-写到故国的名字，笔尖先裂，
-裂成山河的缺口，也写不歇。
+  
 
-雁过长空，不捎半句别，
-我把这砚台，磨成铁。
-不是不贪这异乡的月，
-是故国的钟，正等我去接。
-
-等我归来——把这一身雪，
-抖成故国家山的页。
-等我归来——把这腔血，
-灌进干涸了百年的江河，永不竭。</div>
-  </div>
-
-  <div class="audio-strip rv">
-    <div class="audio-head">
-      <div class="label">试听</div>
-      <div class="song">归舟</div>
-      <div class="credit">词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲</div>
-      <audio preload="none" src="wenyiduo-site/assets/audio/guizhou.web.mp3"></audio>
-      <div class="pl">
-        <button class="pl-btn" type="button" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
-        <div class="pl-track" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="pl-buf"></div><div class="pl-fill"></div><div class="pl-knob"></div>
-        </div>
-        <div class="pl-time"><span class="pl-cur">0:00</span> / <span class="pl-dur">--:--</span></div>
-      </div>
-    </div>
-    <div class="audio-lyrics">太平洋的浪，涌向东方，
-船头朝东，对着故乡。
-甲板上的风，吹开七年的旧衣裳，
-衣裳里裹着的诗稿，还是热的烫。
-
-七年的雪，压在芝加哥的檐上，
-七夜的海，横在归人的窗旁。
-一箱旧稿压舱底，压不住胸口那团火，
-一纸家书贴胸口，贴不暖鬓角的霜。
-
-别了芝加哥的雪，别了异邦的窗，
-别了图书馆的灯，别了讲台上的堂。
-我回来了——带着一肚子诗与伤，
-带着没写完的稿，带着没烧尽的烛光。
-
-诗稿不是行李，是火种，笔杆不是行装，是刀枪，
-从今往后，不问归期，只问脚下——哪一寸土，还肯认我这个儿郎。
-
-船近了，岸近了，心却悬在桅杆上，
-帆鼓得像一面旗，旗上写满七年的盼望。
-我怕——怕的是故乡变了模样，
-更怕——怕的是我回来了，还是只会写文章。
-
-太平洋的浪，涌向东方，
-船头朝东，对着故乡。
-浪头高，高不过归心一行，
-船靠岸，故乡的土，先落在我手上。
-
-七年的浪，一船的诗，都交给这一捧土来扛。
-故乡的土，攥在手心，攥成一捧滚烫，
-贴身收着，就当它是照路的灯，一路都亮。
-若有人问我，七年换回什么行囊
-一捧热土，一盏烛光，一条向东的路，还长。</div>
-  </div>
-
-  <div class="audio-strip rv">
-    <div class="audio-head">
-      <div class="label">E3 尾声咏叹调</div>
-      <div class="song">薪火</div>
-      <div class="credit">词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲</div>
-      <audio preload="none" src="wenyiduo-site/assets/audio/xinhuo.web.mp3"></audio>
-      <div class="pl">
-        <button class="pl-btn" type="button" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
-        <div class="pl-track" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="pl-buf"></div><div class="pl-fill"></div><div class="pl-knob"></div>
-        </div>
-        <div class="pl-time"><span class="pl-cur">0:00</span> / <span class="pl-dur">--:--</span></div>
-      </div>
-    </div>
-    <div class="audio-lyrics">接过你的笔，接过你的光，
-红烛的灰，落在我们手掌。
-
-你燃过的那一夜，天亮在何方，
-我们接着烧，烧到山河更亮堂。
-
-我们接着烧，烧到山河更亮堂！
-我们接着烧，烧到山河更亮堂！</div>
-  </div>
+  
 
   <div class="block rv">
     <div class="block-h">时间线（剧本五段）</div>
@@ -977,7 +817,6 @@ main{position:relative;z-index:1}
     </div>
   </div>
 </section>
-
 
 <!-- 申报对照 -->
 <section class="section theme-stage" id="apply">
@@ -1178,251 +1017,159 @@ main{position:relative;z-index:1}
     return m + ":" + (r < 10 ? "0" : "") + r;
   }
 
-  var heads = document.querySelectorAll(".audio-head");
-  var io = (window.IntersectionObserver) ? new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if (en.isIntersecting){
-        var p = en.target._player;
-        if (p && p.preload !== "auto" && p.readyState === 0){
-          p.preload = "auto";
-          try { p.load(); } catch(e){}
-        }
-        io.unobserve(en.target);
-      }
+})();
+</script>
+
+<script>
+/* ===== 试听台：单曲切换 + 双缓冲预取 ===== */
+(function(){
+  var DEMOS = {"px": {"no": "NO.1", "credit": "词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲", "tracks": [{"t": "追光", "f": "独唱 · 序幕", "d": "1′44″", "src": "wenyiduo-site/assets/audio/px-zhuiguang.mp3", "l": "站在广场正中央 这里属我最亮\n红灯一闪一闪 追着我晃\n镜头一抬一抬 我就上场\n朋友圈一发出  全校我就是热门榜\n我妈是老师 好像就属她最忙\n她一张嘴 我就把耳机戴上\n那些话我倒着都会背 比课文还强\n真的真的不想听她再讲\n我都这么大了 我也有我的理想\n我回回考第一 你还要我怎样\n我要让所有人都看见我\n我才不是你说的那样"}, {"t": "凝聚", "f": "领唱与合唱 · 第一幕", "d": "2′55″", "src": "wenyiduo-site/assets/audio/px-ningju.mp3", "l": "〔吴澄〕\n三年了 从一个念头 熬到今天\n这一屋人 坐成一个圈 这里每一块地 都要有人下田\n八个人里 四个连自己的名字都写不全\n八个人里 四个连自己的名字都写不全\n〔王德三〕\n大纲三条 我一条一条算头一条 粮从地主手里拿回来 最难\n第二条 水渠一动要不得的 得先看天\n第三条 办学最便宜 也最慢 慢也得办\n〔张经辰〕\n苗话我说一遍 彝话我说一遍\n\"无产者\"三个字 我卡了半天\n寨子里没这个词 说了也白说\n我换成 谁没有地 谁就该分田\n一屋人点头 我才接着往下念\n〔李开文〕\n我不懂什么大道理 也认不得几个字\n我们寨子办事 就一条 先烧一锅水\n水开了 人就来了 一圈坐满\n译不过去 先不译 等说得通再谈\n坐满了 话才好说全\n〔吴澄〕\n本子我举起来 你们都看一遍\n从今天起 我们不是几个上门的人\n是一省 一省的事 一省人来担\n我的名字写在第一行\n不是我最厉害 是每一行 我都要写满\n底下有人小声说 女子当家\n我没回头 把册子第一页 念了一遍\n让每一个不识字的 也听见\n这屋里四个不识字 一个一个念完\n〔众人〕\n来 来 来 都靠前\n一盏马灯 照满一屋脸\n话没说完 不散天亮了 也不散\n来 来 手举高\n举过这盏灯\n刚才说不懂的那个 先举到眉前\n照着这里每一块田\n照着每一张要读书的脸\n一省的事 一屋人来担"}, {"t": "血绢誓", "f": "二重唱 · 第二幕", "d": "2′32″", "src": "wenyiduo-site/assets/audio/px-xuejuan.mp3", "l": "〔吴澄〕\n绢上的丝是我的发\n裹着我的血和我的牵挂\n如果孩子能长大\n告诉孩子 妈妈没有害怕\n〔李国柱〕\n绢上的血是我的誓言啊\n映着我的心和青春年华\n如果孩子能长大\n告诉孩子 爸妈曾誓死守卫国家\n血绢在\n我也在\n哪怕我们化成灰\n那个娃儿会长大\n她会知道有人为她挡过枪\n会知道这世上有这样的爹娘"}, {"t": "起来，全世界受苦的人", "f": "国际歌合唱段 · 第三幕", "d": "0′59″", "src": "wenyiduo-site/assets/audio/px-guojige.mp3", "l": "〔吴澄〕\n起来 饥寒交迫的奴隶\n起来 全世界受苦的人\n〔李国柱〕\n满腔的热血已经沸腾\n要为真理而斗争\n〔王德三〕\n旧世界打个落花流水\n奴隶们起来 起来\n〔张经辰〕\n不要说我们一无所有\n我们要做天下的主人\n〔合〕\n起来 起来 起来\n这条命 我们自己走出去\n天要亮了\n天就要亮了"}, {"t": "共和国的星辉", "f": "团队新作 demo · 未定稿", "d": "2′56″", "src": "wenyiduo-site/assets/audio/px-xinghui.mp3", "l": ""}, {"t": "灯下的约定", "f": "主题歌 · 2024 时空", "d": "2′02″", "src": "wenyiduo-site/assets/audio/dengxiadeyueding.web.mp3", "l": "马灯的光落在纸页上\n字里行间是今天的分量\n我把希望缝进布衣裳\n等少年们长大，让他们听我讲\n\n这一夜茅屋的星光\n是我们炽热的信仰\n灯照亮的路是我们共同的向往\n直到光明铺满山岗\n直到山巅升起朝阳"}]}, "shanhe": {"no": "NO.2", "credit": "词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲", "tracks": [{"t": "火塘恋", "f": "曲目 01 · 阿木、阿果 二重唱", "d": "3′22″", "src": "wenyiduo-site/assets/audio/huotanglian.web.mp3", "l": "火塘里的火烧得旺，阿妹坐在我身旁。\n不敢看，不敢想，怕看久了心发慌。\n三年了，三年了阿果，\n我心里有一团火，整整烧了三年。\n\n火塘里的火照着脸，阿哥就在我身边。\n不敢听，不敢想，怕听多了睡不着。\n\n阿木哥，我听着呢。"}, {"t": "红军是什么队伍", "f": "曲目 03 · 画外合唱", "d": "0′53″", "src": "wenyiduo-site/assets/audio/sh-hongjun.mp3", "l": ""}, {"t": "等你回来", "f": "曲目 04 · 阿果咏叹调 · 主题歌", "d": "3′28″", "src": "wenyiduo-site/assets/audio/dengnihuilai.web.mp3", "l": "火塘的火还在燃，你握紧我的手腕。\n半块坨坨肉入喉暖，你笑着说这般最是心安。\n阿木哥你可曾知晓，那三日攒盐才换得这一餐。\n你许诺来日岁月安然，便归来与我圆满。\n\n可是我怕你远赴千山，火塘只剩下我的孤单。\n可是我怕岁岁火把绚烂，只剩空灯照尽阑珊。\n可父辈鲜血尚未风干，可穷苦人间仍盼青天。\n阿木哥你放心去闯，我不牵绊也不阻拦。\n我守着村寨守着塘火，守着岁岁期盼。\n\n塘火不熄，念你的心不散，\n三年我等，五年我盼，\n此生只等着你，归来平安。\n火塘长明河山漫漫，我等你，等你归来平安。"}, {"t": "扎西会议", "f": "创作 demo · 第一幕扎西誓师", "d": "3′14″", "src": "wenyiduo-site/assets/audio/sh-zhaxi.mp3", "l": ""}, {"t": "遇敌", "f": "创作 demo · 第二幕", "d": "3′08″", "src": "wenyiduo-site/assets/audio/sh-yudi.mp3", "l": ""}, {"t": "渡江", "f": "第四幕场景配乐 · 无演唱", "d": "2′47″", "src": "wenyiduo-site/assets/audio/dujiang.web.mp3", "l": "纯音乐段落 · 第四幕「破浪渡江」场景配乐，无演唱词。"}, {"t": "渡江（另一版）", "f": "编曲对比用 demo", "d": "2′52″", "src": "wenyiduo-site/assets/audio/sh-dujiang2.mp3", "l": ""}, {"t": "山河之光", "f": "创作 demo", "d": "3′19″", "src": "wenyiduo-site/assets/audio/sh-shanhezhiguang.mp3", "l": ""}, {"t": "山河记得（尾曲）", "f": "尾曲 · 2009 纪念碑", "d": "2′39″", "src": "wenyiduo-site/assets/audio/shanhe-weiqu.web.mp3", "l": "原来胜利从不是热血一腔\n同心才熬过黑暗的漫长\n山河记得那舍身守望\n凛冽寒风也无法阻挡\n\n原来胜利从不是热血一腔\n同心才熬过黑暗的漫长\n山河记得那舍身守望\n凛冽寒风也无法阻挡\n\n山河记得那舍身守望\n凛冽寒风也无法阻挡\n\n山河记得那舍身守望\n凛冽寒风也无法阻挡"}]}, "wenyiduo": {"no": "NO.3", "credit": "词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲", "tracks": [{"t": "远方的国", "f": "第一幕 · 芝加哥归国", "d": "3′28″", "src": "wenyiduo-site/assets/audio/yuanfangdeguo.web.mp3", "l": "隔着大洋与风雪，\n我听见黄河在夜半呜咽。\n风里摇着的是谁家的灯，\n雪里冷着的是哪一年的夜。\n\n家书字字，都是故国的血，\n这支笔，蘸着月光写。\n写到故国的名字，笔尖先裂，\n裂成山河的缺口，也写不歇。\n\n雁过长空，不捎半句别，\n我把这砚台，磨成铁。\n不是不贪这异乡的月，\n是故国的钟，正等我去接。\n\n等我归来——把这一身雪，\n抖成故国家山的页。\n等我归来——把这腔血，\n灌进干涸了百年的江河，永不竭。"}, {"t": "归舟", "f": "第二幕 · 联大九年", "d": "4′12″", "src": "wenyiduo-site/assets/audio/guizhou.web.mp3", "l": "太平洋的浪，涌向东方，\n船头朝东，对着故乡。\n甲板上的风，吹开七年的旧衣裳，\n衣裳里裹着的诗稿，还是热的烫。\n\n七年的雪，压在芝加哥的檐上，\n七夜的海，横在归人的窗旁。\n一箱旧稿压舱底，压不住胸口那团火，\n一纸家书贴胸口，贴不暖鬓角的霜。\n\n别了芝加哥的雪，别了异邦的窗，\n别了图书馆的灯，别了讲台上的堂。\n我回来了——带着一肚子诗与伤，\n带着没写完的稿，带着没烧尽的烛光。\n\n诗稿不是行李，是火种，笔杆不是行装，是刀枪，\n从今往后，不问归期，只问脚下——哪一寸土，还肯认我这个儿郎。\n\n船近了，岸近了，心却悬在桅杆上，\n帆鼓得像一面旗，旗上写满七年的盼望。\n我怕——怕的是故乡变了模样，\n更怕——怕的是我回来了，还是只会写文章。\n\n太平洋的浪，涌向东方，\n船头朝东，对着故乡。\n浪头高，高不过归心一行，\n船靠岸，故乡的土，先落在我手上。\n\n七年的浪，一船的诗，都交给这一捧土来扛。\n故乡的土，攥在手心，攥成一捧滚烫，\n贴身收着，就当它是照路的灯，一路都亮。\n若有人问我，七年换回什么行囊\n一捧热土，一盏烛光，一条向东的路，还长。"}, {"t": "薪火", "f": "尾声 · 红烛不灭", "d": "2′05″", "src": "wenyiduo-site/assets/audio/xinhuo.web.mp3", "l": "接过你的笔，接过你的光，\n红烛的灰，落在我们手掌。\n\n你燃过的那一夜，天亮在何方，\n我们接着烧，烧到山河更亮堂。\n\n我们接着烧，烧到山河更亮堂！\n我们接着烧，烧到山河更亮堂！"}]}};
+  var CREDIT = "词：白耀洲 孙子岚 ｜ 曲：彭侠颖 白耀洲";
+  function fmt(s){ s=Math.max(0,s||0); var m=Math.floor(s/60), r=Math.floor(s%60); return m+":"+(r<10?"0":"")+r; }
+
+  var ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg>';
+  var ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+
+  function init(root, data){
+    var tracks=data.tracks, n=tracks.length, cur=-1, active=0, prefetched=-1;
+    var slots=[new Audio(), new Audio()];
+    slots.forEach(function(a){ a.preload="metadata"; a.setAttribute("playsinline",""); });
+
+    var head=document.createElement("div"); head.className="demo-head";
+    head.innerHTML='<div class="label">试听</div><div class="cnt">'+n+' 段创作 demo</div><div class="hint">点击曲目切换 · 支持拖动进度</div>';
+    var body=document.createElement("div"); body.className="demo-body";
+    var list=document.createElement("div"); list.className="demo-list";
+    var main=document.createElement("div"); main.className="demo-main";
+    main.innerHTML='<div class="demo-title"><b class="t"></b><span class="f"></span><span class="dur"></span></div>'+
+      '<div class="demo-credit">'+data.credit+'</div>'+
+      '<div class="pl"><button class="pl-btn" type="button" aria-label="播放">'+ICON_PLAY+'</button>'+
+      '<div class="pl-track" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">'+
+      '<div class="pl-buf"></div><div class="pl-fill"></div><div class="pl-knob"></div></div>'+
+      '<div class="pl-time"><span class="pl-cur">0:00</span> / <span class="pl-dur">--:--</span></div></div>'+
+      '<div class="demo-lyric"></div>';
+    body.appendChild(list); body.appendChild(main);
+    root.appendChild(head); root.appendChild(body);
+
+    var btn=main.querySelector(".pl-btn"), trk=main.querySelector(".pl-track");
+    var buf=main.querySelector(".pl-buf"), fill=main.querySelector(".pl-fill"), knob=main.querySelector(".pl-knob");
+    var curT=main.querySelector(".pl-cur"), durT=main.querySelector(".pl-dur");
+    var tEl=main.querySelector(".demo-title .t"), fEl=main.querySelector(".demo-title .f"), dEl=main.querySelector(".demo-title .dur");
+    var lyr=main.querySelector(".demo-lyric");
+
+    var items=[];
+    tracks.forEach(function(t,i){
+      var b=document.createElement("button");
+      b.type="button"; b.className="demo-item"; b.setAttribute("role","tab");
+      b.innerHTML='<span class="row1"><span class="no">'+String(i+1).padStart(2,"0")+'</span><span class="nm"></span></span><span class="fm"></span>';
+      b.querySelector(".nm").textContent=t.t;
+      b.querySelector(".fm").textContent=t.f+(t.d?" · "+t.d:"");
+      b.addEventListener("click", function(){ select(i, true); });
+      list.appendChild(b); items.push(b);
     });
-  }, {rootMargin:"420px 0px"}) : null;
 
-  Array.prototype.forEach.call(heads, function(head){
-    var el  = head.querySelector("audio");
-    var ui  = head.querySelector(".pl");
-    if (!el || !ui) return;
-
-    var src = el.getAttribute("src");
-    if (!src) return;
-
-    /* 用独立 Audio 对象播放：不依赖 DOM 元素的尺寸 / 可见性 / 布局，
-       移动端浏览器对「隐藏媒体元素」的播放限制也就绕过去了。 */
-    var player = new Audio();
-    player.preload = "none";
-    /* 音频走 CDN 加速（GitHub 直连在国内很慢），失败自动回退原地址 */
-    var localSrc = src;
-    var cdnSrc = "https://cdn.jsdelivr.net/gh/ZHOUYAOBAI/bpszhanshi@main/" + src;
-    var triedLocal = false;
-    player.src = cdnSrc;
-    head._player = player;
-
-    var btn   = ui.querySelector(".pl-btn");
-    var trk   = ui.querySelector(".pl-track");
-    var buf   = ui.querySelector(".pl-buf");
-    var fill  = ui.querySelector(".pl-fill");
-    var knob  = ui.querySelector(".pl-knob");
-    var curT  = ui.querySelector(".pl-cur");
-    var durT  = ui.querySelector(".pl-dur");
-    var timeBox = ui.querySelector(".pl-time");
-
-    var dragging = false, wasPlaying = false, pendingPlay = false, watchdog = null;
-
-    /* 硬兜底：自建播放器若启动失败，直接把系统播放器亮出来，保证一定能听 */
-    function showFallback(reason){
-      if (ui.querySelector(".pl-fb") || !src) return;
-      var box = document.createElement("div");
-      box.className = "pl-fb";
-      var tip = document.createElement("div");
-      tip.className = "pl-fb-t";
-      tip.textContent = "网络较慢或播放未启动（" + reason + "），可直接用系统播放器试听：";
-      var raw = document.createElement("audio");
-      raw.controls = true;
-      raw.preload = "none";
-      raw.src = src;
-      box.appendChild(tip);
-      box.appendChild(raw);
-      head.appendChild(box);
+    function paintMeta(){
+      var t=tracks[cur]||{};
+      tEl.textContent=t.t||"—"; fEl.textContent=t.f||""; dEl.textContent=t.d||"";
+      lyr.textContent="";
+      if(t.l){ lyr.textContent=t.l; }
+      else { var s=document.createElement("span"); s.className="none"; s.textContent="该段为纯音乐或新作 demo，暂无唱词公开。"; lyr.appendChild(s); }
+      items.forEach(function(b,i){ b.classList.toggle("on", i===cur); b.setAttribute("aria-selected", i===cur?"true":"false"); });
     }
-
-    var localTimer = null;
-    function armLocalFallback(){
-      clearTimeout(localTimer);
-      localTimer = setTimeout(function(){
-        if (player.readyState === 0 && player.src && player.src.indexOf("jsdelivr") >= 0){
-          triedLocal = true;
-          player.src = localSrc;
-          try { player.load(); } catch(e){}
-          if (!player.paused) attempt();
-        }
-      }, 3000);
-    }
-
-    function armWatchdog(){
-      clearTimeout(watchdog);
-      watchdog = setTimeout(function(){
-        if (player.paused || player.readyState === 0){
-          btn.classList.remove("loading");
-          showFallback(player.readyState === 0 ? "音频尚未加载" : "点击未响应");
-        }
-      }, 6000);
-    }
-    function disarmWatchdog(){ clearTimeout(watchdog); watchdog = null; }
-
     function render(){
-      var d = player.duration;
-      if (isFinite(d) && d > 0){
-        var p = player.currentTime / d;
-        var pct = (p * 100).toFixed(2) + "%";
-        fill.style.width = pct;
-        knob.style.left = pct;
-        curT.textContent = fmt(player.currentTime);
-        durT.textContent = fmt(d);
-        timeBox.classList.add("on");
-        trk.setAttribute("aria-valuenow", Math.round(p * 100));
-        trk.setAttribute("aria-valuetext", fmt(player.currentTime) + " / " + fmt(d));
+      var a=slots[active], d=a.duration;
+      if(isFinite(d)&&d>0){
+        fill.style.width=(a.currentTime/d*100)+"%";
+        knob.style.left=(a.currentTime/d*100)+"%";
+        curT.textContent=fmt(a.currentTime);
+        durT.textContent=fmt(d);
+        trk.setAttribute("aria-valuenow", Math.round(a.currentTime/d*100));
       }
-    }
-
-    function renderBuf(){
-      var b = player.buffered;
-      var d = player.duration;
-      if (!b || !b.length || !isFinite(d) || d <= 0) return;
-      var end = b.end(b.length - 1);
-      for (var k = 0; k < b.length; k++){
-        if (b.start(k) <= (player.currentTime || 0) && b.end(k) >= (player.currentTime || 0)){
-          end = b.end(k); break;
+      try{
+        if(a.buffered.length && isFinite(a.duration)&&a.duration>0){
+          var e=a.buffered.end(a.buffered.length-1);
+          buf.style.width=Math.min(100, e/a.duration*100)+"%";
         }
-      }
-      buf.style.width = ((end / d) * 100).toFixed(2) + "%";
+      }catch(err){}
     }
-
-    function syncBtn(){
-      var isPlaying = !player.paused && !player.ended;
-      btn.innerHTML = isPlaying ? ICON_PAUSE : ICON_PLAY;
-      btn.setAttribute("aria-label", isPlaying ? "暂停" : "播放");
+    function markPlay(on){
+      btn.innerHTML = on?ICON_PAUSE:ICON_PLAY;
+      if(cur>=0){ items[cur].classList.toggle("playing", on); }
     }
-
-    function attempt(){
-      /* 直接 play()：浏览器会自行开始下载并在可播时出声，
-         不要再先 load()，那会重置状态、并丢掉用户手势。 */
-      var pr = player.play();
-      if (pr && pr.catch) pr.catch(function(err){
-        var name = err && err.name;
-        if (name === "NotAllowedError"){
-          pendingPlay = true;
-          showFallback("浏览器拦截了自动播放");
-        } else if (name === "AbortError"){
-          // 被新的播放请求打断，忽略
-        } else {
-          pendingPlay = true;
-          btn.classList.remove("loading");
-          durT.textContent = "加载中…";
-        }
-      });
+    function prefetchNext(){
+      var nx=cur+1; if(nx>=n) return;
+      var idle=slots[1-active];
+      if(idle.getAttribute("data-src")===tracks[nx].src) return;
+      idle.setAttribute("data-src", tracks[nx].src);
+      idle.preload="auto";
+      idle.src=tracks[nx].src;
+      try{ idle.load(); }catch(e){}
+      prefetched=nx;
     }
-
+    function select(i, autoplay){
+      if(i<0||i>=n) return;
+      if(i===cur){ if(autoplay) toggle(); return; }
+      var prev=slots[active];
+      try{ prev.pause(); }catch(e){}
+      var idle=slots[1-active];
+      var target;
+      if(idle.getAttribute("data-src")===tracks[i].src){ target=idle; active=1-active; }
+      else { target=prev; active=active; target.setAttribute("data-src", tracks[i].src); target.preload="auto"; target.src=tracks[i].src; try{ target.load(); }catch(e){} }
+      cur=i; paintMeta(); render();
+      target.onended=function(){ if(cur<n-1) select(cur+1, true); else markPlay(false); };
+      if(autoplay){ var p=target.play(); if(p&&p.catch) p.catch(function(){}); }
+      setTimeout(prefetchNext, 900);
+    }
     function toggle(){
-      if (current && current !== player) { try { current.pause(); } catch(e){} }
-      if (player.paused || player.ended){
-        btn.classList.add("loading");
-        armWatchdog();
-        armLocalFallback();
-        attempt();
-      } else {
-        player.pause();
-      }
+      if(cur<0){ select(0, true); return; }
+      var a=slots[active];
+      if(a.paused){ var p=a.play(); if(p&&p.catch) p.catch(function(){}); }
+      else a.pause();
     }
+    btn.addEventListener("click", toggle);
 
-    function safeToggle(e){
-      if (e && e.preventDefault) e.preventDefault();
-      toggle();
+    var dragging=false;
+    function seekAt(clientX){
+      var r=trk.getBoundingClientRect(); var a=slots[active];
+      var ratio=Math.min(1,Math.max(0,(clientX-r.left)/r.width));
+      if(isFinite(a.duration)&&a.duration>0){ a.currentTime=ratio*a.duration; render(); }
     }
-
-    /* 只用 click：iOS 上若在 touchend 里阻止默认行为，系统不会把它算作有效手势，
-       播放会被静默拒绝。click 在所有移动浏览器里都稳定算作用户激活。 */
-    btn.addEventListener("click", function(e){
-      e.preventDefault();
-      toggle();
-    });
-
-    player.addEventListener("loadedmetadata", function(){ render(); renderBuf(); });
-    player.addEventListener("durationchange", render);
-    player.addEventListener("timeupdate", function(){ render(); renderBuf(); });
-    player.addEventListener("progress", renderBuf);
-    player.addEventListener("seeking", render);
-    player.addEventListener("seeking", renderBuf);
-    player.addEventListener("play", function(){
-      current = player; syncBtn(); btn.classList.add("loading"); renderBuf();
-    });
-    player.addEventListener("playing", function(){
-      disarmWatchdog(); clearTimeout(localTimer);
-      btn.classList.remove("loading"); syncBtn(); renderBuf(); render();
-    });
-    player.addEventListener("pause", syncBtn);
-    player.addEventListener("ended", function(){ current = null; syncBtn(); render(); });
-    player.addEventListener("waiting", function(){ btn.classList.add("loading"); });
-    player.addEventListener("canplay", function(){
-      btn.classList.remove("loading");
-      if (pendingPlay){
-        pendingPlay = false;
-        attempt();
-      }
-    });
-    player.addEventListener("error", function(){
-      if (!triedLocal && player.src && player.src.indexOf("jsdelivr") >= 0){
-        triedLocal = true;
-        player.src = localSrc;
-        try { player.load(); } catch(e){}
-        if (!player.paused) attempt();
-        return;
-      }
-      disarmWatchdog();
-      btn.classList.remove("loading");
-      durT.textContent = "加载失败";
-      showFallback("资源读取失败");
-    });
-
-    function seekTo(clientX){
-      var r = trk.getBoundingClientRect();
-      var p = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
-      if (isFinite(player.duration) && player.duration > 0){
-        player.currentTime = p * player.duration;
-        render();
-      }
-    }
-    function seekFromEvent(e){
-      var x = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
-      seekTo(x);
-    }
-
-    if (window.PointerEvent){
-      trk.addEventListener("pointerdown", function(e){
-        dragging = true;
-        wasPlaying = !player.paused;
-        try { trk.setPointerCapture(e.pointerId); } catch(err){}
-        seekTo(e.clientX);
-      });
-      trk.addEventListener("pointermove", function(e){ if (dragging) seekTo(e.clientX); });
-      trk.addEventListener("pointerup", function(e){
-        if (!dragging) return;
-        dragging = false;
-        try { trk.releasePointerCapture(e.pointerId); } catch(err){}
-      });
-      trk.addEventListener("pointercancel", function(){ dragging = false; });
-    } else {
-      trk.addEventListener("touchstart", function(e){ dragging = true; seekFromEvent(e); }, {passive:true});
-      trk.addEventListener("touchmove", function(e){ if (dragging) seekFromEvent(e); }, {passive:true});
-      trk.addEventListener("touchend", function(){ dragging = false; });
-      trk.addEventListener("mousedown", function(e){ dragging = true; seekFromEvent(e); });
-      trk.addEventListener("mousemove", function(e){ if (dragging) seekFromEvent(e); });
-      trk.addEventListener("mouseup", function(){ dragging = false; });
-    }
-
+    trk.addEventListener("pointerdown", function(e){ dragging=true; trk.setPointerCapture(e.pointerId); seekAt(e.clientX); });
+    trk.addEventListener("pointermove", function(e){ if(dragging) seekAt(e.clientX); });
+    trk.addEventListener("pointerup", function(e){ dragging=false; });
     trk.addEventListener("keydown", function(e){
-      var step = 5;
-      if (e.key === "ArrowRight"){ player.currentTime = Math.min(player.duration || 0, player.currentTime + step); e.preventDefault(); }
-      else if (e.key === "ArrowLeft"){ player.currentTime = Math.max(0, player.currentTime - step); e.preventDefault(); }
-      else if (e.key === " " || e.key === "Enter"){ toggle(); e.preventDefault(); }
+      var a=slots[active];
+      if(e.key==="ArrowRight"){ a.currentTime=Math.min(a.duration||0,a.currentTime+5); e.preventDefault(); }
+      if(e.key==="ArrowLeft"){ a.currentTime=Math.max(0,a.currentTime-5); e.preventDefault(); }
+      if(e.key===" "||e.key==="Enter"){ toggle(); e.preventDefault(); }
     });
 
-    if (io) io.observe(head);
+    slots.forEach(function(a){
+      a.addEventListener("timeupdate", render);
+      a.addEventListener("durationchange", render);
+      a.addEventListener("progress", render);
+      a.addEventListener("loadedmetadata", function(){ if(a===slots[active]) render(); });
+      a.addEventListener("play", function(){ if(a===slots[active]) markPlay(true); });
+      a.addEventListener("pause", function(){ if(a===slots[active]) markPlay(false); });
+      a.addEventListener("playing", function(){ if(a===slots[active]) markPlay(true); });
+      a.addEventListener("error", function(){ if(a===slots[active]) markPlay(false); });
+    });
+
+    paintMeta(); select(0,false); paintMeta();
+    // 用户首次触碰时把首曲元数据提前拉起来
+    root.addEventListener("pointerenter", function once(){
+      var a=slots[active];
+      if(a.readyState===0){ try{ a.load(); }catch(e){} }
+      root.removeEventListener("pointerenter", once);
+    });
+  }
+
+  var roots=document.querySelectorAll("[data-demo]");
+  Array.prototype.forEach.call(roots, function(r){
+    var k=r.getAttribute("data-demo");
+    if(DEMOS[k]) init(r, DEMOS[k]);
   });
 })();
 </script>
+
 </body>
 </html>
