@@ -1063,11 +1063,23 @@ main{position:relative;z-index:1}
   function cdnOf(p){ return CDN[baseName(p)] || ""; }
   function fmt(s){ s=Math.max(0,s||0); var m=Math.floor(s/60), r=Math.floor(s%60); return m+":"+(r<10?"0":"")+r; }
 
+  /* 全站只允许一路在放：任何一处开始播放，其余播放器立即停 */
+  var PLAYERS = [];
+  function stopAllExcept(self){
+    for(var i=0;i<PLAYERS.length;i++){ if(PLAYERS[i]!==self) PLAYERS[i].stop(); }
+  }
+
   function init(root, data){
     var tracks=data.tracks, n=tracks.length;
     var cur=-1, want=false, usingCdn=false, triedLocal=false;
     var cache={}, order=[], busy=false, queued=-1, queuedForce=false, watchdog=null;
     var audio=new Audio(); audio.preload="auto"; audio.setAttribute("playsinline","");
+    var api={ stop:function(){
+      want=false;
+      try{ if(!audio.paused) audio.pause(); }catch(e){}
+      showLoading(false); markPlay(false);
+    }};
+    PLAYERS.push(api);
 
     var head=document.createElement("div"); head.className="demo-head";
     head.innerHTML='<div class="label">试听</div><div class="cnt">'+n+' 段创作 demo</div><div class="hint">点击曲目即播 · 可拖动进度</div>';
@@ -1190,6 +1202,7 @@ main{position:relative;z-index:1}
       if(want) playNow();
     }
     function playNow(){
+      stopAllExcept(api);
       want=true;
       var p=audio.play();
       if(p&&p.catch){ p.catch(function(){ want=false; showLoading(false); markPlay(false); }); }
@@ -1198,6 +1211,7 @@ main{position:relative;z-index:1}
       if(i<0||i>=n) return;
       if(i===cur){ if(autoplay) toggle(); return; }
       cur=i;
+      if(autoplay) stopAllExcept(api);
       audio.pause();
       paintMeta();
       setSrc(i);
