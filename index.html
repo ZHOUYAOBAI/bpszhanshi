@@ -10,8 +10,8 @@
 <style>
 :root{
   --paper:#F7F3ED; --paper-2:#F1E8DC; --paper-3:#ECE0D0;
-  --stage:#7E2220; --stage-2:#8E2A25; --stage-3:#5A1817;
-  --velvet:#A81E22; --velvet-2:#C23333;
+  --stage:#A81E22; --stage-2:#B7292C; --stage-3:#8C1A1D;
+  --velvet:#C0272B; --velvet-2:#DB4740;
   --gold:#B89B68; --gold-lit:#D9BE8A; --gold-dim:#968056;
   --ink:#26221E; --muted:#5F574F; --faint:#8A8076;
   --line:rgba(38,34,30,.13); --line-light:rgba(247,243,237,.15);
@@ -50,10 +50,10 @@ main{position:relative;z-index:1}
 
 /* ── Hero ─────────────────────────────── */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:130px 6vw 90px;overflow:hidden;background:var(--stage)}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(155deg,#8C1F22 0%,#6E1719 45%,#571315 100%)}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(155deg,#C62429 0%,#B01F23 46%,#941A1E 100%)}
 .hero-bg::before{content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at 76% 24%,rgba(158,35,39,.34),transparent 52%),
-             radial-gradient(ellipse at 16% 84%,rgba(184,155,104,.16),transparent 46%)}
+  background:radial-gradient(ellipse at 76% 24%,rgba(232,96,88,.26),transparent 54%),
+             radial-gradient(ellipse at 16% 84%,rgba(217,190,138,.18),transparent 48%)}
 .hero-grid{position:absolute;inset:0;opacity:.4;
   background-image:linear-gradient(rgba(217,190,138,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(217,190,138,.05) 1px,transparent 1px);
   background-size:84px 84px}
@@ -69,7 +69,8 @@ main{position:relative;z-index:1}
 .hero-meta .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold-lit);margin-right:8px;vertical-align:middle}
 .hero-cta{margin-top:42px;display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:inkIn 1.3s var(--ease) 1.2s forwards}
 .hero-cta a{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:13.5px;letter-spacing:.12em;padding:14px 30px;border:1px solid var(--gold);color:var(--gold-lit);transition:all .35s var(--ease)}
-.hero-cta a.solid{background:var(--velvet);border-color:var(--velvet);color:var(--paper)}
+.hero-cta a.solid{background:var(--paper);border-color:var(--paper);color:#8E1A1E}
+.hero-cta a.solid:hover{background:#fff;border-color:#fff}
 .hero-cta a:hover{transform:translateY(-2px);border-color:var(--gold-lit)}
 @keyframes inkIn{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 
@@ -111,13 +112,15 @@ main{position:relative;z-index:1}
 .matrix thead th:nth-child(4){color:var(--gold-lit)}
 .theme-stage .matrix-wrap{border-color:var(--line-light)}
 .theme-stage .matrix th,.theme-stage .matrix td{border-bottom-color:var(--line-light)}
-.theme-stage .matrix thead th{background:var(--stage-3)}
-.theme-stage .matrix tbody th{color:rgba(247,243,237,.55)}
-.theme-stage .matrix tbody td{color:rgba(247,243,237,.86)}
+.theme-stage .matrix thead th{background:#7E1619}
+.theme-stage .matrix tbody th{color:rgba(255,248,238,.78);font-weight:600}
+.theme-stage .matrix tbody td{color:rgba(255,252,246,.96)}
 .matrix tbody th{color:var(--faint);font-weight:400;letter-spacing:.06em;width:120px}
 .matrix tbody td{color:var(--ink);line-height:1.65}
 .matrix tbody tr:hover td{background:rgba(124,20,24,.04)}
-.theme-stage .matrix tbody tr:hover td{background:rgba(247,243,237,.04)}
+.theme-stage .matrix tbody tr:hover td{background:rgba(255,255,255,.07)}
+.theme-stage .matrix tbody tr:nth-child(even) td{background:rgba(0,0,0,.05)}
+.theme-stage .matrix-wrap{border-color:rgba(255,255,255,.18)}
 
 /* ── 分剧大区块 ───────────────────────── */
 .show-section{padding:110px 6vw;border-top:1px solid var(--line);position:relative}
