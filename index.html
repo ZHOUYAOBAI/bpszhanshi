@@ -1080,6 +1080,8 @@ main{position:relative;z-index:1}
       showLoading(false); markPlay(false);
     }};
     PLAYERS.push(api);
+    // 双保险：任何原因让这一路开声（含系统媒体键、自动续播），都先压掉其他两路
+    audio.addEventListener("play", function(){ stopAllExcept(api); });
 
     var head=document.createElement("div"); head.className="demo-head";
     head.innerHTML='<div class="label">试听</div><div class="cnt">'+n+' 段创作 demo</div><div class="hint">点击曲目即播 · 可拖动进度</div>';
