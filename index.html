@@ -2,7 +2,11 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#8E3134">
 <title>BPS 剧目工作室 · 原创歌剧创作与全国红色剧种布局</title>
 <meta name="description" content="BPS 剧目工作室：原创歌剧与舞台作品的剧本、音乐、排演一体化创作。三部原创歌剧成型，全国 30 个省市区红色选题立档。">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
@@ -3222,6 +3226,15 @@ section[id]{scroll-margin-top:106px}
 
   /* 媒体会话：把正在播的曲目上报到锁屏 / 通知栏 / 耳机按键 */
   var activePlayer=null;
+  function updatePosition(){
+    if(!("mediaSession" in navigator)||!activePlayer||!activePlayer.audio) return;
+    var a=activePlayer.audio;
+    try{
+      if(isFinite(a.duration)&&a.duration>0){
+        navigator.mediaSession.setPositionState({duration:a.duration, playbackRate:a.playbackRate||1, position:Math.min(a.currentTime,a.duration)});
+      }
+    }catch(e){}
+  }
   function syncSession(playing){
     if(!("mediaSession" in navigator)) return;
     try{
@@ -3230,6 +3243,7 @@ section[id]{scroll-margin-top:106px}
         navigator.mediaSession.metadata = new MediaMetadata({title:m.title||"—", artist:m.artist||"", album:m.album||""});
       }
       navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+      if(playing) updatePosition();
     }catch(e){}
   }
   try{ if(navigator.audioSession){ navigator.audioSession.type="playback"; } }catch(e){}
@@ -3241,6 +3255,7 @@ section[id]{scroll-margin-top:106px}
     _ms.setActionHandler("nexttrack", function(){ if(activePlayer) activePlayer.next(); });
     _ms.setActionHandler("seekbackward", function(){ if(activePlayer&&activePlayer.audio) activePlayer.audio.currentTime=Math.max(0,activePlayer.audio.currentTime-10); });
     _ms.setActionHandler("seekforward", function(){ if(activePlayer&&activePlayer.audio) activePlayer.audio.currentTime=Math.min(activePlayer.audio.duration||0,activePlayer.audio.currentTime+10); });
+    _ms.setActionHandler("seekto", function(d){ if(activePlayer&&activePlayer.audio&&isFinite(d.seekTime)) activePlayer.audio.currentTime=d.seekTime; });
   }
 
   function init(root, data){
@@ -3249,7 +3264,7 @@ section[id]{scroll-margin-top:106px}
     var cache={}, order=[], busy=false, queued=-1, queuedForce=false, watchdog=null;
     var MAXC = (window.matchMedia && window.matchMedia("(max-width:960px)").matches) ? 3 : 6;
     var userPaused=false, retryAt=0;
-    var audio=new Audio(); audio.preload="metadata"; audio.setAttribute("playsinline",""); audio.setAttribute("x5-playsinline","");
+    var audio=new Audio(); audio.preload="auto"; audio.setAttribute("playsinline",""); audio.setAttribute("x5-playsinline","");
     var api={
       audio:audio,
       stop:function(){ want=false; try{ if(!audio.paused) audio.pause(); }catch(e){} showLoading(false); markPlay(false); if(activePlayer===api) syncSession(false); },
@@ -3373,7 +3388,7 @@ section[id]{scroll-margin-top:106px}
       var cdn=cdnOf(tracks[i].src);
       usingCdn=!!(cdn && !cache[i]);
       triedLocal=false;
-      try{ audio.preload = want ? "auto" : "metadata"; }catch(e){}
+      try{ audio.preload = "auto"; }catch(e){}
       audio.src=urlFor(i);
       try{ audio.load(); }catch(e){}
       showLoading(true, usingCdn?"正在加载音频":"正在加载音频");
@@ -3430,7 +3445,7 @@ section[id]{scroll-margin-top:106px}
     window.addEventListener("online", function(){
       if(want && cur>=0 && audio.error){ setSrc(cur); playNow(); }
     });
-    audio.addEventListener("timeupdate", render);
+    audio.addEventListener("timeupdate", function(){ render(); updatePosition(); });
     audio.addEventListener("durationchange", render);
     audio.addEventListener("progress", render);
     audio.addEventListener("pause", function(){ markPlay(false); if(activePlayer===api) syncSession(false); });
