@@ -770,6 +770,34 @@ section[id]{scroll-margin-top:106px}
 .cnmap .prov.is-topic:hover{fill:#8E3134;stroke:#4B1012;stroke-width:1.4}
 .map-cap i{width:10px;height:10px}
 .map-cap i.topic{background:#A23A3B;border:1px solid #61181A}
+
+/* ── 合作须知 ── */
+.pv-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-top:52px}
+.pv-card{border-top:2px solid rgba(36,31,27,.55);padding-top:20px}
+.pv-tag{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--velvet)}
+.pv-h{font-size:22px;font-weight:700;letter-spacing:.04em;margin-top:10px;line-height:1.4}
+.pv-p{font-family:var(--sans);font-size:13px;line-height:1.9;color:var(--muted);margin-top:8px}
+.pv-card audio{width:100%;margin-top:18px;display:block;filter:sepia(.22) saturate(.85) hue-rotate(-8deg)}
+.pv-note{font-family:var(--sans);font-size:11.5px;letter-spacing:.05em;color:var(--faint);margin-top:10px}
+.pv-script{margin-top:14px;font-size:15.5px;line-height:2}
+.pv-script p{margin-bottom:10px}
+.pv-script b{font-weight:700;letter-spacing:.05em;color:var(--ink)}
+.sc-dir{color:var(--muted);font-size:14.5px}
+.coop-contact{margin-top:54px;padding:28px 30px;border:1px solid var(--line);background:rgba(255,255,255,.58)}
+.cc-h{font-family:var(--sans);font-size:11px;letter-spacing:.24em;color:var(--velvet);margin-bottom:14px}
+.cc-row{display:flex;align-items:baseline;gap:20px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cc-k{font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--faint);min-width:48px}
+.cc-v{font-size:17.5px;letter-spacing:.04em}
+.cc-slot{color:rgba(142,49,52,.6);border-bottom:1px dashed rgba(142,49,52,.42);padding-bottom:2px;font-size:15px}
+.cc-p{font-family:var(--sans);font-size:12.5px;color:var(--faint);margin-top:16px;line-height:1.9}
+.hero-link{font-family:var(--sans);font-size:13px;letter-spacing:.08em;color:rgba(247,243,237,.85);
+  margin-top:20px;opacity:0;animation:inkIn 1.3s var(--ease) 1.35s forwards}
+.hero-link a{border-bottom:1px solid rgba(220,196,155,.5);padding-bottom:3px;transition:color .3s}
+.hero-link a:hover{color:var(--gold-lit)}
+@media(max-width:860px){
+  .pv-grid{grid-template-columns:1fr;gap:34px}
+  .coop-contact{padding:22px 20px}
+}
 </style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
@@ -793,6 +821,7 @@ section[id]{scroll-margin-top:106px}
     <a href="#nation">素材</a>
     <a href="#team">主创</a>
     <a href="#open">开放</a>
+    <a href="#coop">合作</a>
     <a href="#support">支持</a>
   </div>
 </nav>
@@ -804,7 +833,8 @@ section[id]{scroll-margin-top:106px}
     <a href="#nation"><i>02</i>素材</a>
     <a href="#team"><i>03</i>主创</a>
     <a href="#open"><i>04</i>开放</a>
-    <a href="#support"><i>05</i>支持</a>
+    <a href="#coop"><i>05</i>合作</a>
+    <a href="#support"><i>06</i>支持</a>
   </div>
   <div class="mnav-foot">百年星语 · 昆明</div>
 </div>
@@ -833,6 +863,7 @@ section[id]{scroll-margin-top:106px}
       <a class="solid" href="#nation">看素材地图</a>
       <a href="#yn" id="ctaYN">点开地图，看云南三部</a>
     </div>
+    <p class="hero-link"><a href="#coop">有本地题材，或想谈演出合作 → 合作须知</a></p>
   </div>
 </section>
 
@@ -3080,10 +3111,10 @@ section[id]{scroll-margin-top:106px}
 <!-- ===== 主创 ===== -->
 
 <section class="creative-team" id="team">
-  <div class="sec-kicker"><span class="k-num">03</span>CREATIVE TEAM · 暂定</div>
+  <div class="sec-kicker"><span class="k-num">03</span>CREATIVE TEAM · 主创</div>
   <h2 class="sec-title">主创阵容</h2>
   <hr class="sec-rule">
-  <p style="color:var(--faint);font-size:13.5px;margin-top:16px;max-width:60ch">百年星语由我发起并负责。以下是目前的创作核心，后续再补出品单位、艺术总监、指挥、舞美、灯光、服装这些岗位。</p>
+  <p style="color:var(--faint);font-size:13.5px;margin-top:16px;max-width:60ch">百年星语由我发起并负责。下面是目前的创作核心；出品单位与导演、指挥、舞美等岗位，等合作方定了再一并列入。</p>
 
   <div class="team-grid rv" style="margin-top:40px">
     <div class="tm-card" style="grid-column:1/-1">
@@ -3094,7 +3125,7 @@ section[id]{scroll-margin-top:106px}
     <div class="tm-card">
       <div class="tm-role">编剧</div>
       <div class="tm-name">白耀洲 · 孙子岚</div>
-      <div class="tm-desc">三部剧剧本创作、唱词与戏剧结构。</div>
+      <div class="tm-desc">三部剧剧本创作、唱词与戏剧结构。孙子岚现任云南经济管理学院艺术与传媒学院声乐教师，四川音乐学院本科、意大利硕士。</div>
     </div>
     <div class="tm-card">
       <div class="tm-role">音乐</div>
@@ -3184,8 +3215,50 @@ section[id]{scroll-margin-top:106px}
   <p class="open-foot">本站所展示的剧本为节选、音乐为 demo 片段，版权归百年星语计划及作者所有；完整文本、分谱与后续制作，以双方签署的协议为准。排练、改编、演出授权另行签署，教学与非商业排练可协商。</p>
 </section>
 
+<section class="section coop" id="coop">
+  <div class="sec-kicker"><span class="k-num">05</span>COOPERATION · 合作须知</div>
+  <h2 class="sec-title">先听一段，<br>再看四件事</h2>
+  <hr class="sec-rule">
+  <p class="sec-note">下面的试听与片段不需要授权。看完四件事——学校投入什么、得到什么、署名怎么算、费用怎么算——再决定要不要往下谈。</p>
+
+  <div class="pv-grid rv">
+    <div class="pv-card">
+      <div class="pv-tag">试听 · 无需授权</div>
+      <div class="pv-h">《渡江》选段</div>
+      <div class="pv-p">《山河摆渡人》第二场：阿木领着船工夜渡皎平渡。demo 片段，前 60 秒。</div>
+      <audio id="pvaudio" controls preload="metadata" src="wenyiduo-site/assets/audio/dujiang.web.mp3"></audio>
+      <div class="pv-note" id="pvnote">点开即听，60 秒后自动停。</div>
+    </div>
+    <div class="pv-card">
+      <div class="pv-tag">剧本片段 · 无需授权</div>
+      <div class="pv-h">《破晓1928》序幕</div>
+      <div class="pv-script">
+        <p class="sc-dir">（2024 年 9 月 29 日上午，查尼皮纪念馆。灯亮。）</p>
+        <p><b>林溪</b>　1930 年 12 月 31 日，昆明北郊地台刑场，吴澄、王德三、李国柱、张经辰四位同志走向刑场的时候，唱的是《国际歌》。</p>
+        <p><b>萧声</b>　这段旋律我改了七稿，一直觉得缺点东西。后来读到王德三的遗书，才明白它该有一样暖、一样沉、一样烧得起来的东西。</p>
+        <p class="sc-dir">（苏云没有马上唱。她先看了一眼展柜里那方血绢复制品，又低头看了看自己的手。）</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="brief-h">TERMS · 合作的四件事</div>
+  <div class="brief rv">
+    <div class="brief-row"><div class="brief-k">学校投入</div><div class="brief-v">一位对接老师；一间排练厅；按剧本声部定的学生人数；集中排练四到六周，可以并进课程。</div></div>
+    <div class="brief-row"><div class="brief-k">学校得到</div><div class="brief-v">一部能直接进排练厅的原创剧目，有全场版、选段版、音乐会版三种体量；可用于课程思政、毕业大戏、大学生艺术展演与校地演出。</div></div>
+    <div class="brief-row"><div class="brief-k">署名与权属</div><div class="brief-v">剧本与音乐的著作权归编剧、作曲；学校享教学与校内演出权，演员、导演、指挥按实际工作署名；正式出版、商演、影视改编另行签约，授权期与范围写进协议。</div></div>
+    <div class="brief-row"><div class="brief-k">费用口径</div><div class="brief-v">站上不报价。协议里一次写明：创作与授权、排练指导、差旅各列一项，签前没有隐藏项。</div></div>
+  </div>
+
+  <div class="coop-contact rv">
+    <div class="cc-h">咨询与素材提交</div>
+    <div class="cc-row"><span class="cc-k">邮箱</span><span class="cc-v cc-slot">待填写</span></div>
+    <div class="cc-row"><span class="cc-k">微信</span><span class="cc-v cc-slot">待填写</span></div>
+    <div class="cc-p">本地有档案、口述或纪念馆线索，也可以直接来信，一般 48 小时内回。</div>
+  </div>
+</section>
+
 <section class="section theme-stage" id="support">
-  <div class="sec-kicker"><span class="k-num">05</span>HOW WE WORK TOGETHER</div>
+  <div class="sec-kicker"><span class="k-num">06</span>HOW WE WORK TOGETHER</div>
   <h2 class="sec-title">我出戏，<br>合作方出舞台</h2>
   <hr class="sec-rule">
   <p class="rv" style="color:var(--muted);margin-top:24px;max-width:78ch;font-size:16.5px;line-height:2">剧本与音乐我扛，demo 自己做，做到八九成再交出去。剩下的那一成，在场地、演员、立项三件事上。先说清楚，是为了第一天就知道彼此出什么。</p>
@@ -3223,7 +3296,7 @@ section[id]{scroll-margin-top:106px}
 </section>
 
 <section class="section" id="next">
-  <div class="sec-kicker"><span class="k-num">06</span>HOW TO START</div>
+  <div class="sec-kicker"><span class="k-num">07</span>HOW TO START</div>
   <h2 class="sec-title">定了一部戏，<br>第一步做什么</h2>
   <hr class="sec-rule">
   <div class="block rv" style="max-width:72ch;margin-top:40px">
@@ -3243,7 +3316,7 @@ section[id]{scroll-margin-top:106px}
   <div class="foot-legal">
     <div>
       <div class="fl-h">主创</div>
-      <div class="fl-p">编剧：白耀洲 · 孙子岚<br>音乐：彭侠颖 · 白耀洲<br>负责人：白耀洲 · 昆明</div>
+      <div class="fl-p">编剧：白耀洲 · 孙子岚<br>音乐：彭侠颖 · 白耀洲<br>负责人：白耀洲 · 昆明<br>合作与素材提交：见「合作须知」一节</div>
     </div>
     <div>
       <div class="fl-h">史料与素材</div>
@@ -3878,6 +3951,24 @@ section[id]{scroll-margin-top:106px}
   }
   btn.addEventListener("click", openOv);
   if(cls) cls.addEventListener("click", closeOv);
+})();
+</script>
+
+<script>
+/* 公开试听：60 秒后自动停，并与其他播放器互斥 */
+(function(){
+  var a=document.getElementById('pvaudio'); if(!a) return;
+  var note=document.getElementById('pvnote');
+  a.addEventListener('play',function(){
+    document.querySelectorAll('audio').forEach(function(x){ if(x!==a) x.pause(); });
+  });
+  a.addEventListener('timeupdate',function(){
+    if(a.currentTime>=60){
+      a.pause();
+      a.currentTime=0;
+      if(note) note.textContent='试听到此为止。完整音乐、分谱与排练本在授权后提供。';
+    }
+  });
 })();
 </script>
 </body>
