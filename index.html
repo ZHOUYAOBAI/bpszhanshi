@@ -789,6 +789,7 @@ section[id]{scroll-margin-top:106px}
 .cc-k{font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--faint);min-width:48px}
 .cc-v{font-size:17.5px;letter-spacing:.04em}
 .cc-slot{color:rgba(142,49,52,.6);border-bottom:1px dashed rgba(142,49,52,.42);padding-bottom:2px;font-size:15px}
+.cc-row .cc-v{max-width:52em}
 .cc-p{font-family:var(--sans);font-size:12.5px;color:var(--faint);margin-top:16px;line-height:1.9}
 .hero-link{font-family:var(--sans);font-size:13px;letter-spacing:.08em;color:rgba(247,243,237,.85);
   margin-top:20px;opacity:0;animation:inkIn 1.3s var(--ease) 1.35s forwards}
@@ -797,6 +798,60 @@ section[id]{scroll-margin-top:106px}
 @media(max-width:860px){
   .pv-grid{grid-template-columns:1fr;gap:34px}
   .coop-contact{padding:22px 20px}
+}
+
+/* ── 落地形态与线路 ── */
+.tb-wrap{margin-top:44px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.grid-tb{width:100%;border-collapse:collapse;min-width:640px}
+.grid-tb thead th{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--velvet);
+  text-align:left;padding:0 20px 12px 0;border-bottom:1px solid rgba(36,31,27,.45)}
+.grid-tb tbody th{font-family:var(--serif);font-size:16.5px;font-weight:700;letter-spacing:.04em;text-align:left;
+  padding:16px 20px 16px 0;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top;color:var(--ink)}
+.grid-tb td{padding:16px 20px 16px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.85;color:var(--muted);vertical-align:top}
+.grid-tb tbody tr:hover th,.grid-tb tbody tr:hover td{background:rgba(255,255,255,.55)}
+.route-head{margin-top:70px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.rt-h{font-size:22px;font-weight:700;letter-spacing:.04em}
+.rt-p{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:8px}
+.route-note{font-family:var(--sans);font-size:12px;color:var(--faint);margin-top:14px;line-height:1.9}
+.partners{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:70px;padding-top:26px;border-top:1px solid var(--line)}
+.pt-h{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--gold-dim);margin-bottom:10px}
+.pt-n{font-size:18.5px;font-weight:700;letter-spacing:.05em}
+.pt-p{font-size:14.5px;line-height:1.95;color:var(--muted);margin-top:8px}
+@media(max-width:860px){
+  .partners{grid-template-columns:1fr;gap:26px}
+  .grid-tb thead th{padding-right:12px}
+  .grid-tb tbody th{font-size:15px;padding-right:12px}
+  .grid-tb td{font-size:13.5px;padding-right:12px}
+  .route-head{margin-top:52px}
+}
+
+/* ── 首屏实景 ── */
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  mix-blend-mode:multiply;opacity:.52;filter:grayscale(.34) contrast(1.06);z-index:0}
+.hero-bg,.hero-grid,.hero-emblems,.hero-inner{position:relative;z-index:1}
+.hero-bg{position:absolute;inset:0;z-index:0}
+
+/* ── 三部戏图录 ── */
+.folio{padding:clamp(72px,7vw,116px) 0 0;background:var(--paper)}
+.folio-in{padding:0 var(--gut)}
+.folio-k{font-family:var(--sans);font-size:11px;letter-spacing:.26em;color:var(--velvet)}
+.folio-h{font-size:clamp(30px,4vw,50px);font-weight:700;line-height:1.28;letter-spacing:.012em;margin-top:16px}
+.folio-p{max-width:34em;margin-top:18px;font-size:16.5px;line-height:2;color:var(--muted)}
+.folio-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:54px;background:#20110E}
+.fc{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background-color:#20110E;
+  background-size:cover;background-position:center;background-repeat:no-repeat;transition:filter .5s}
+.fc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,9,7,.34) 0%,rgba(18,9,7,0) 22%,rgba(18,9,7,.12) 52%,rgba(18,9,7,.62) 78%,rgba(18,9,7,.94) 100%)}
+.fc:hover{filter:brightness(1.07)}
+.fc-cap{position:absolute;left:26px;right:26px;bottom:24px;z-index:2;color:#F7F3ED;text-shadow:0 1px 12px rgba(12,6,4,.55)}
+.fc-y{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:#DCC49B}
+.fc-n{display:block;font-size:24px;font-weight:700;letter-spacing:.06em;margin-top:9px}
+.folio-note{padding:20px var(--gut) 0;font-family:var(--sans);font-size:12px;letter-spacing:.05em;color:var(--faint);line-height:1.9}
+@media(max-width:860px){
+  .folio-grid{grid-template-columns:1fr}
+  .fc{aspect-ratio:4/3}
+  .fc-cap{left:20px;bottom:18px}
+  .fc-n{font-size:21px}
+  .hero-photo{opacity:.42}
 }
 </style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -822,6 +877,7 @@ section[id]{scroll-margin-top:106px}
     <a href="#team">主创</a>
     <a href="#open">开放</a>
     <a href="#coop">合作</a>
+    <a href="#travel">落地</a>
     <a href="#support">支持</a>
   </div>
 </nav>
@@ -834,7 +890,8 @@ section[id]{scroll-margin-top:106px}
     <a href="#team"><i>03</i>主创</a>
     <a href="#open"><i>04</i>开放</a>
     <a href="#coop"><i>05</i>合作</a>
-    <a href="#support"><i>06</i>支持</a>
+    <a href="#travel"><i>06</i>落地</a>
+    <a href="#support"><i>07</i>支持</a>
   </div>
   <div class="mnav-foot">百年星语 · 昆明</div>
 </div>
@@ -842,7 +899,9 @@ section[id]{scroll-margin-top:106px}
 <main>
 
 <section class="hero" id="top">
-  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <div class="hero-bg"></div>
+  <img class="hero-photo" src="wenyiduo-site/assets/img/band.jpg" alt="" aria-hidden="true">
+  <div class="hero-grid"></div>
   <div class="hero-emblems">
     <img src="wenyiduo-site/assets/svg/emblem-spot.svg" alt="">
     <img src="wenyiduo-site/assets/svg/emblem-wave.svg" alt="">
@@ -868,6 +927,26 @@ section[id]{scroll-margin-top:106px}
 </section>
 
 <!-- ===== 关于计划 / 怎么做 ===== -->
+
+<section class="folio" id="plays">
+  <div class="folio-in">
+    <div class="folio-k">THREE PLAYS · 第一批 · 云南三部</div>
+    <h2 class="folio-h">三处地标，三部戏。</h2>
+    <p class="folio-p">查尼皮的茅屋、皎平渡的江面、至公堂的讲台。三个真实的地方，三部已经写完的歌剧——历史事件全在云南，没有一部是挂名。</p>
+  </div>
+  <div class="folio-grid">
+    <a class="fc" href="#nation" aria-label="1928 蒙自 查尼皮 · 破晓1928" style="background-image:url('wenyiduo-site/assets/img/channipi-card.jpg?v=3')">
+      <div class="fc-cap"><span class="fc-y">1928 · 蒙自 查尼皮</span><span class="fc-n">破晓1928</span></div>
+    </a>
+    <a class="fc" href="#nation" aria-label="1935 禄劝 皎平渡 · 山河摆渡人" style="background-image:url('wenyiduo-site/assets/img/jiaopingdu-card.jpg?v=3')">
+      <div class="fc-cap"><span class="fc-y">1935 · 禄劝 皎平渡</span><span class="fc-n">山河摆渡人</span></div>
+    </a>
+    <a class="fc" href="#nation" aria-label="1946 昆明 至公堂 · 闻一多先生" style="background-image:url('wenyiduo-site/assets/img/zhigongtang-card.jpg?v=3')">
+      <div class="fc-cap"><span class="fc-y">1946 · 昆明 至公堂</span><span class="fc-n">闻一多先生</span></div>
+    </a>
+  </div>
+  <p class="folio-note">全本剧本需授权密码；每部都有 demo 片段，部分可先听。点卡片进地图看状态。</p>
+</section>
 
 <section class="section" id="studio">
   <div class="sec-kicker"><span class="k-num">01</span>THE PLAN · 这个计划怎么做</div>
@@ -3251,14 +3330,73 @@ section[id]{scroll-margin-top:106px}
 
   <div class="coop-contact rv">
     <div class="cc-h">咨询与素材提交</div>
-    <div class="cc-row"><span class="cc-k">邮箱</span><span class="cc-v cc-slot">待填写</span></div>
-    <div class="cc-row"><span class="cc-k">微信</span><span class="cc-v cc-slot">待填写</span></div>
-    <div class="cc-p">本地有档案、口述或纪念馆线索，也可以直接来信，一般 48 小时内回。</div>
+    <div class="cc-row"><span class="cc-k">对接</span><span class="cc-v">项目负责人 白耀洲 · 昆明</span></div>
+    <div class="cc-row"><span class="cc-k">方式</span><span class="cc-v">本页不挂个人手机与邮箱，以免被扰。可由引荐方转达，或由单位出公函；线下见面时直接交换。</span></div>
+    <div class="cc-row"><span class="cc-k">回复</span><span class="cc-v">一般 48 小时内。本地有档案、口述或纪念馆线索，可先把线索发来，不必等成稿。</span></div>
+  </div>
+</section>
+
+<section class="section travel" id="travel">
+  <div class="sec-kicker"><span class="k-num">06</span>ON THE GROUND · 落地形态</div>
+  <h2 class="sec-title">一台戏，<br>四种落地法</h2>
+  <hr class="sec-rule">
+  <p class="sec-note">同一个剧本，按场地与班底分四种体量交付。以下是测算口径，不是承诺；具体按场地、班底与档期核定。</p>
+
+  <div class="tb-wrap rv">
+    <table class="grid-tb">
+      <thead><tr><th>形态</th><th>场地</th><th>体量</th><th>适合谁</th></tr></thead>
+      <tbody>
+        <tr><th>驻场版</th><td>专业剧场 800—1200 座</td><td>全场版，一个晚上</td><td>文旅集团 · 剧场 · 景区演艺</td></tr>
+        <tr><th>巡演版</th><td>地方剧院 600—1000 座</td><td>全场版，舞美可装车</td><td>省市院团 · 巡演公司</td></tr>
+        <tr><th>研学版</th><td>纪念馆报告厅 · 小剧场 200—300 座</td><td>选段加讲解，九十分钟内</td><td>纪念馆 · 研学机构 · 党建团</td></tr>
+        <tr><th>广场版</th><td>景区广场 · 礼堂 · 不设固定座</td><td>音乐会版，四十五分钟</td><td>节庆 · 夜游 · 校地活动</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="route-head rv">
+    <div class="rt-h">一条线路：昆明 — 蒙自 — 禄劝</div>
+    <div class="rt-p">三个地标、三部戏，串成三天两晚。白天看旧址，晚上看戏。</div>
+  </div>
+  <div class="tb-wrap rv">
+    <table class="grid-tb">
+      <thead><tr><th>日程</th><th>白天</th><th>晚上</th><th>路上</th></tr></thead>
+      <tbody>
+        <tr><th>D1 · 昆明</th><td>西南联大旧址 · 至公堂 · 西仓坡</td><td>《闻一多先生》</td><td>市内</td></tr>
+        <tr><th>D2 · 蒙自</th><td>查尼皮会址 · 中共云南一大旧址</td><td>《破晓1928》</td><td>昆明—蒙自，约二百八十公里</td></tr>
+        <tr><th>D3 · 禄劝</th><td>皎平渡渡口 · 金沙江</td><td>《山河摆渡人》音乐会版</td><td>蒙自—禄劝，约三百五十公里</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="route-note">线路按现有三处地标排，未含住宿与接待；研学团、党建团可按人数压成两天，或延长到四天。</p>
+
+  <div class="partners rv">
+    <div>
+      <div class="pt-h">FOR SCHOOLS</div>
+      <div class="pt-n">院校</div>
+      <div class="pt-p">出排练厅与学生，得一部能参赛、能结课、能进思政课的原创剧目。</div>
+    </div>
+    <div>
+      <div class="pt-h">FOR COMPANIES</div>
+      <div class="pt-n">院团与剧场</div>
+      <div class="pt-p">出班底与档期，得一部能直接进排练厅的本子，和一套可直接排的分谱。</div>
+    </div>
+    <div>
+      <div class="pt-h">FOR REGIONS</div>
+      <div class="pt-n">文旅与地方</div>
+      <div class="pt-p">出场地、线路与接待，得一台能撑住夜游与研学的地标演出。</div>
+    </div>
+  </div>
+
+  <div class="coop-contact rv" style="margin-top:56px">
+    <div class="cc-h">第二批候选地 · 征集</div>
+    <div class="cc-p" style="margin-top:0;font-size:13.5px;color:var(--muted);line-height:1.95">各地市有档案、口述或纪念馆线索的，可以按“一地一题”报送：地点、人物、事件、可查的出处，四样写清即可。我们不预设名额，也不承诺部数，材料够扎实就先动笔。</div>
+    <div class="cc-p" style="margin-top:12px"><a href="#coop" style="color:var(--velvet);border-bottom:1px solid rgba(142,49,52,.35);padding-bottom:2px">报送与咨询方式，见「合作须知」→</a></div>
   </div>
 </section>
 
 <section class="section theme-stage" id="support">
-  <div class="sec-kicker"><span class="k-num">06</span>HOW WE WORK TOGETHER</div>
+  <div class="sec-kicker"><span class="k-num">07</span>HOW WE WORK TOGETHER</div>
   <h2 class="sec-title">我出戏，<br>合作方出舞台</h2>
   <hr class="sec-rule">
   <p class="rv" style="color:var(--muted);margin-top:24px;max-width:78ch;font-size:16.5px;line-height:2">剧本与音乐我扛，demo 自己做，做到八九成再交出去。剩下的那一成，在场地、演员、立项三件事上。先说清楚，是为了第一天就知道彼此出什么。</p>
@@ -3296,7 +3434,7 @@ section[id]{scroll-margin-top:106px}
 </section>
 
 <section class="section" id="next">
-  <div class="sec-kicker"><span class="k-num">07</span>HOW TO START</div>
+  <div class="sec-kicker"><span class="k-num">08</span>HOW TO START</div>
   <h2 class="sec-title">定了一部戏，<br>第一步做什么</h2>
   <hr class="sec-rule">
   <div class="block rv" style="max-width:72ch;margin-top:40px">
@@ -3349,7 +3487,7 @@ section[id]{scroll-margin-top:106px}
 
   /* ── 导航滚动高亮 ── */
   var links = document.querySelectorAll(".nav a");
-  var navSecs = ["studio","nation","team","open","support"]
+  var navSecs = ["studio","nation","team","open","coop","travel","support"]
     .map(function(id){return document.getElementById(id)}).filter(Boolean);
   var navAlias={};
   function markNav(){
