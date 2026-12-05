@@ -126,7 +126,7 @@ main{position:relative;z-index:1}
 .open-lead+.open-lead{margin-top:16px}
 .vs{display:grid;grid-template-columns:1fr 1fr;margin-top:54px;border:1px solid var(--line);background:var(--surface)}
 .vs-col{padding:32px 32px 30px}
-.vs-col+.vs-col{border-left:1px solid var(--line);background:rgba(156,49,52,.05)}
+.vs-col+.vs-col{border-left:1px solid var(--line);background:rgba(33,29,25,.035)}
 .vs-tag{font-family:var(--sans);font-size:12.5px;letter-spacing:.26em;color:var(--faint);margin-bottom:8px}
 .vs-col.now .vs-tag{color:var(--velvet)}
 .vs-h{font-size:20px;font-weight:700;letter-spacing:.03em;margin-bottom:20px;line-height:1.4}
@@ -136,8 +136,8 @@ main{position:relative;z-index:1}
 .vs-list li:before{content:"";position:absolute;left:0;top:12px;width:7px;height:1px;background:var(--gold-dim)}
 .vs-col.now .vs-list li{color:var(--ink)}
 .vs-col.now .vs-list li:before{background:var(--velvet)}
-.who{display:grid;grid-template-columns:repeat(3,1fr);margin-top:66px;border-top:1px solid var(--line)}
-.who-item{padding:30px 30px 4px;border-right:1px solid var(--line)}
+.who{display:grid;grid-template-columns:repeat(3,1fr);margin-top:66px;border-top:1px solid var(--rule)}
+.who-item{padding:30px 30px 4px;border-right:1px solid var(--rule)}
 .who-item:last-child{border-right:0;padding-right:0}
 .who-idx{font-family:var(--sans);font-size:12.5px;letter-spacing:.24em;color:var(--gold-dim)}
 .who-h{font-size:21px;font-weight:700;margin:12px 0 6px;letter-spacing:.03em}
@@ -871,6 +871,81 @@ section[id]{scroll-margin-top:106px}
   a:focus-visible,button:focus-visible,audio:focus-visible,[tabindex]:focus-visible{
     outline:2px solid var(--velvet);outline-offset:3px}
   .theme-stage a:focus-visible,.creative-team a:focus-visible,.topbar a:focus-visible{outline-color:var(--gold-lit)}
+
+/* ═══════════ v3 重做：把网站做成一份《演出资料汇编》 ═══════════ */
+:root{
+  --paper:#F1EBDF; --paper-2:#E7DFCE; --paper-3:#DED4C0;
+  --ink:#211D19; --muted:#57504A; --faint:#6F675F;
+  --rule:#C6B99F; --stamp:#A32F2C; --night:#233029;
+  --line:rgba(33,29,25,.14); --line-light:rgba(241,235,223,.16);
+}
+body{background:var(--paper);color:var(--ink)}
+
+/* 首屏：封面。朱砂底色压住照片，标题不用金色——红金是最俗的一组 */
+.topbar{background:linear-gradient(180deg,rgba(58,16,16,.9),rgba(58,16,16,.32) 82%,transparent)}
+.hero-bg{background:linear-gradient(162deg,#8B3032 0%,#6C2326 48%,#4A1719 100%)}
+.hero-photo{mix-blend-mode:multiply;opacity:.6;filter:grayscale(.32) contrast(1.1)}
+.hero-title{color:#FAF5EA}
+.hero-title .yr{color:#EADFC6}
+.hero-kicker{color:rgba(238,228,206,.82)}
+.hero-sub{color:rgba(250,245,234,.92)}
+.hero-purpose{color:#E4D5B4}
+.hero-meta{color:rgba(250,245,234,.86)}
+.hero-meta b{color:#FAF5EA}
+.hero-meta .dot{background:rgba(234,223,198,.62)}
+.hero-cta a{border-color:rgba(238,228,206,.5);color:#FBF6EC}
+.hero-cta a.solid{background:#F5EFE2;border-color:#F5EFE2;color:#5E1D20}
+.hero-cta a:hover{border-color:#EADFC6}
+.hero-link{color:rgba(244,236,220,.8)}
+
+/* 章节：第一节，不再是 01 + 英文 */
+.sec-kicker{font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.18em;
+  color:var(--stamp);text-transform:none}
+.sec-kicker .k-num{border-right:0;padding-right:0;margin-right:0;color:var(--stamp);font-size:13px;letter-spacing:.16em}
+.sec-kicker .k-num::after{content:"·";margin:0 12px;opacity:.55;font-weight:400}
+.sec-rule{width:44px;height:1px;background:var(--rule)}
+.sec-title{letter-spacing:.02em}
+.sec-note{color:var(--muted)}
+
+/* 主创：从红底回到纸面，红只留给支持节 */
+.creative-team{background:var(--paper);color:var(--ink);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.creative-team .sec-kicker,.creative-team .sec-kicker .k-num{color:var(--stamp)}
+.creative-team .sec-title{color:var(--ink)}
+.creative-team>p,.creative-team .block p{color:var(--muted)}
+.creative-team [style*="--faint"]{color:var(--faint)!important}
+.creative-team [style*="--muted"]{color:var(--muted)!important}
+.tm-card{border-top:1px solid var(--rule)}
+.tm-role{color:var(--stamp)}
+.tm-desc{color:var(--muted)}
+.studio-note{border:1px solid var(--rule);background:rgba(198,185,159,.14)}
+.studio-note p{color:var(--muted)}
+
+/* 支持节：全站唯一红面，且换成印章红 */
+#support.theme-stage{background:var(--stamp)}
+#support .sec-kicker,#support .sec-kicker .k-num{color:rgba(247,238,224,.9)}
+#support .block-h{color:#EBD9B8}
+
+/* 卡片去线，靠留白分组 */
+.c-card{border-top:0;padding-top:0}
+.c-card .c-num{color:var(--stamp);font-size:13px}
+.c-h{color:var(--stamp)}
+.src-n{display:none}
+.src-h{margin-top:2px}
+
+/* 表格与图版：统一一条极淡的墨线 */
+.plate-head,.map-figure,.brief-row,.grid-tb th,.grid-tb td,.route-head,.coop-contact,.tb-wrap{border-color:var(--rule)}
+.map-cap,.plate-head{color:var(--muted)}
+
+/* 页脚：封底用夜色，不再一片红 */
+.footer{background:var(--night);color:var(--paper);border-top:0}
+.foot-sub{color:#D9C9A6}
+.footer [style*="--faint"],.footer [style*="--muted"]{color:rgba(240,234,220,.74)!important}
+
+@media(max-width:820px){
+  .sec-kicker{font-size:12.5px}
+  .sec-kicker .k-num::after{margin:0 9px}
+}
 </style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
@@ -948,7 +1023,7 @@ section[id]{scroll-margin-top:106px}
 
 <section class="folio" id="plays">
   <div class="folio-in">
-    <div class="folio-top"><div class="folio-k">THREE PLAYS · 第一批 · 云南三部</div><span class="seal" aria-label="百年星语"><i>百</i><i>年</i><i>星</i><i>语</i></span></div>
+    <div class="folio-top"><div class="folio-k">开篇 · 第一批 · 云南三部</div><span class="seal" aria-label="百年星语"><i>百</i><i>年</i><i>星</i><i>语</i></span></div>
     <h2 class="folio-h">三处地标，三部戏。</h2>
     <p class="folio-p">查尼皮的茅屋、皎平渡的江面、至公堂的讲台。三个真实的地方，三部已经写完的歌剧——历史事件全在云南，没有一部是挂名。</p>
   </div>
@@ -967,15 +1042,15 @@ section[id]{scroll-margin-top:106px}
 </section>
 
 <section class="section" id="studio">
-  <div class="sec-kicker"><span class="k-num">01</span>THE PLAN · 这个计划怎么做</div>
+  <div class="sec-kicker"><span class="k-num">第一节</span>这个计划怎么做</div>
   <h2 class="sec-title">先挖素材，<br>再写作品</h2>
   <hr class="sec-rule">
   <p class="sec-note">一部戏从一个人、一件真事、一处真地方起手。先把地方党史、纪念馆档案、口述史读完，再决定写成歌剧、组歌还是清唱剧。云南三处坐标，是第一批。</p>
 
   <div class="concept rv">
-    <div class="c-card"><span class="c-num">01</span><div class="c-h">考据与素材</div><div class="c-p">先从地方党史、纪念馆档案与口述史料读起，再落到分场、唱词、台词。材料站得住，戏才立得住。</div></div>
-    <div class="c-card"><span class="c-num">02</span><div class="c-h">音乐与配器</div><div class="c-p">唱段、demo、分谱与配器一体推进。第一批的唱段已成，demo 点开就能听。</div></div>
-    <div class="c-card"><span class="c-num">03</span><div class="c-h">交付与跟排</div><div class="c-p">按院团与高校的演员、场地、档期改本子，做到能直接进排练厅；签约后跟排到首演。</div></div>
+    <div class="c-card"><span class="c-num">一</span><div class="c-h">考据与素材</div><div class="c-p">先从地方党史、纪念馆档案与口述史料读起，再落到分场、唱词、台词。材料站得住，戏才立得住。</div></div>
+    <div class="c-card"><span class="c-num">二</span><div class="c-h">音乐与配器</div><div class="c-p">唱段、demo、分谱与配器一体推进。第一批的唱段已成，demo 点开就能听。</div></div>
+    <div class="c-card"><span class="c-num">三</span><div class="c-h">交付与跟排</div><div class="c-p">按院团与高校的演员、场地、档期改本子，做到能直接进排练厅；签约后跟排到首演。</div></div>
   </div>
 
   <div class="block rv" style="margin-top:46px;max-width:74ch">
@@ -997,7 +1072,7 @@ section[id]{scroll-margin-top:106px}
 <!-- ===== 全国布局 ===== -->
 
 <section class="section nation" id="nation">
-  <div class="sec-kicker"><span class="k-num">02</span>NATIONAL SOURCES · 素材从哪来</div>
+  <div class="sec-kicker"><span class="k-num">第二节</span>素材从哪来</div>
   <h2 class="sec-title">一张地图，<br>标的是素材</h2>
   <hr class="sec-rule">
   <p class="nation-lead rv">图上的颜色不是名额。暖色是已经成戏的地方——云南三处。其余各省市，材料在一处处读、一处处记；哪一地凑齐了人、事、地点，就先动笔。素材够扎实，作品才立得住。</p>
@@ -3208,7 +3283,7 @@ section[id]{scroll-margin-top:106px}
 <!-- ===== 主创 ===== -->
 
 <section class="creative-team" id="team">
-  <div class="sec-kicker"><span class="k-num">03</span>CREATIVE TEAM · 主创</div>
+  <div class="sec-kicker"><span class="k-num">第三节</span>主创</div>
   <h2 class="sec-title">主创阵容</h2>
   <hr class="sec-rule">
   <p style="color:var(--faint);font-size:13.5px;margin-top:16px;max-width:60ch">百年星语由我发起并负责。下面是目前的创作核心；出品单位与导演、指挥、舞美等岗位，等合作方定了再一并列入。</p>
@@ -3233,7 +3308,7 @@ section[id]{scroll-margin-top:106px}
 </section>
 
 <section class="section open" id="open">
-  <div class="sec-kicker"><span class="k-num">04</span>OPEN VOLUMES · 本子先做好，再找舞台</div>
+  <div class="sec-kicker"><span class="k-num">第四节</span>本子先做好，再找舞台</div>
   <h2 class="sec-title">不等委约，<br>先把戏做出来</h2>
   <hr class="sec-rule">
   <p class="open-lead rv">旧的顺序是等：即使有资源、有演员、有舞台，也要先有委约与立项，编剧和作曲才进场。<b>从立项到首演，一两年算快的。</b>好题材多半卡在这里——不是没人想排，是没有能直接排的东西。</p>
@@ -3290,17 +3365,17 @@ section[id]{scroll-margin-top:106px}
 
   <div class="steps rv">
     <div class="step">
-      <div class="step-n">STEP 01</div>
+      <div class="step-n">第一步</div>
       <div class="step-h">选一部</div>
       <p class="step-p">读剧本节选、听 demo，确定题材与体量：全场版、选段版，还是音乐会版。</p>
     </div>
     <div class="step">
-      <div class="step-n">STEP 02</div>
+      <div class="step-n">第二步</div>
       <div class="step-h">申请排练授权</div>
       <p class="step-p">拿到剧本全文、唱词、钢琴伴奏与乐队分谱、demo 音频，签排练授权，学生和院团都能排。</p>
     </div>
     <div class="step">
-      <div class="step-n">STEP 03</div>
+      <div class="step-n">第三步</div>
       <div class="step-h">本地化与联合制作</div>
       <p class="step-p">按本地史实、方言、民族音乐和演员条件调整唱段，计划派人跟排，联合署名、联合制作。</p>
     </div>
@@ -3313,7 +3388,7 @@ section[id]{scroll-margin-top:106px}
 </section>
 
 <section class="section coop" id="coop">
-  <div class="sec-kicker"><span class="k-num">05</span>COOPERATION · 合作须知</div>
+  <div class="sec-kicker"><span class="k-num">第五节</span>合作须知</div>
   <h2 class="sec-title">先听一段，<br>再看四件事</h2>
   <hr class="sec-rule">
   <p class="sec-note">下面的试听与片段不需要授权。看完四件事——学校投入什么、得到什么、署名怎么算、费用怎么算——再决定要不要往下谈。</p>
@@ -3355,7 +3430,7 @@ section[id]{scroll-margin-top:106px}
 </section>
 
 <section class="section travel" id="travel">
-  <div class="sec-kicker"><span class="k-num">06</span>ON THE GROUND · 落地形态</div>
+  <div class="sec-kicker"><span class="k-num">第六节</span>落地形态</div>
   <h2 class="sec-title">一台戏，<br>四种落地法</h2>
   <hr class="sec-rule">
   <p class="sec-note">同一个剧本，按场地与班底分四种体量交付。以下是测算口径，不是承诺；具体按场地、班底与档期核定。</p>
@@ -3414,7 +3489,7 @@ section[id]{scroll-margin-top:106px}
 </section>
 
 <section class="section theme-stage" id="support">
-  <div class="sec-kicker"><span class="k-num">07</span>HOW WE WORK TOGETHER</div>
+  <div class="sec-kicker"><span class="k-num">第七节</span>我们怎么配合</div>
   <h2 class="sec-title">我出戏，<br>合作方出舞台</h2>
   <hr class="sec-rule">
   <p class="rv" style="color:var(--muted);margin-top:24px;max-width:78ch;font-size:16.5px;line-height:2">剧本与音乐我扛，demo 自己做，做到八九成再交出去。剩下的那一成，在场地、演员、立项三件事上。先说清楚，是为了第一天就知道彼此出什么。</p>
@@ -3452,7 +3527,7 @@ section[id]{scroll-margin-top:106px}
 </section>
 
 <section class="section" id="next">
-  <div class="sec-kicker"><span class="k-num">08</span>HOW TO START</div>
+  <div class="sec-kicker"><span class="k-num">第八节</span>第一步做什么</div>
   <h2 class="sec-title">定了一部戏，<br>第一步做什么</h2>
   <hr class="sec-rule">
   <div class="block rv" style="max-width:72ch;margin-top:40px">
